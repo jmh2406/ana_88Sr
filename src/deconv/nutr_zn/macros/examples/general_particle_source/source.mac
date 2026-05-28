@@ -1,0 +1,21 @@
+/run/numberOfThreads
+/run/initialize
+
+## Define particle
+
+# Monoenergetic source
+/gps/particle gamma
+/gps/energy 1.332 MeV
+# Decaying radioactive isotope
+#/gps/particle ion
+#/gps/ion 27 60 0 0
+#/gps/energy 0. MeV
+
+## Define source dimensions
+
+# Point source
+/gps/pos/type Point
+/gps/pos/centre 0. 0. 0. mm
+/gps/ang/type iso
+
+/run/beamOn 
