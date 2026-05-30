@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sr88_analysis"
+version = "0.1.0"
+authors = [{name = "Julian", email = "jhauf@ikp.tu-darmstadt.de"}]
+description = "Analysis code for 88Sr NRF experiment"
+dependencies = []
+
+[tool.setuptools]
+packages = ["src", "gen", "external"] # Hier explizit deine Ordner auflisten
