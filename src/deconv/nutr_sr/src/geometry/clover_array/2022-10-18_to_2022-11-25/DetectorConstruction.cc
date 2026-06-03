@@ -147,6 +147,9 @@ G4VPhysicalVolume *DetectorConstruction::Construct() {
     if (n_detector == detectors.size() - 2) {
           detectors[n_detector]->Construct(world_logical, G4ThreeVector(0. * cm, 2.3 * cm, 0. * cm));
       }
+    else if (n_detector == 4) {
+          detectors[n_detector]->Construct(world_logical, G4ThreeVector(0. * cm, 0. * cm, 5 * cm));
+      }
       // Detektoren 12 bis 22 sind genau die unter deinem Kommentar!
       else if (n_detector >= 12 && n_detector <= 22) {
           detectors[n_detector]->Construct(world_logical, G4ThreeVector(0 * cm, 0 * cm, 8 * m));
