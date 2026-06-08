@@ -33,6 +33,10 @@
 #include "Filters.hh"
 #include "GammaVault.hh"
 #include "HPGe_Clover.hh"
+#include "HPGe_60_TUNL_21033.hh"
+#include "Germanium1_TUD.hh"
+#include "Germanium2_TUD.hh"
+#include "LaBr_TUD.hh"
 #include "HPGe_Coaxial.hh"
 #include "HPGe_Collection.hh"
 #include "LeadShieldingUTR_2022-01-21_to_2022-03-07.hh"
@@ -67,96 +71,87 @@ vector<Detector *> detectors = {
 
 
     new LaBr3Ce_3x3("L5", 90 * deg, 180 * deg, 5 * cm, 
-		    {{{"G4_Cu", cu_thick}}, true}),
+		    {{{"G4_Cu", cu_thin}}, true}),
     new LaBr3Ce_3x3("L7", 90 * deg, 270 * deg, 7.5 * cm, 
-            {{{"G4_Cu", cu_thick}}, true}),
+            {{{"G4_Cu", cu_thin}}, true}),
 
     new LaBr3Ce_3x3("LBI", 135 * deg, 218 * deg, 8 * cm, 
-		    {{{"G4_Cu", cu_thick}}, true}),
+		    {{{"G4_Cu", cu_thin}}, true}),
     new LaBr3Ce_3x3("LBM", 135 * deg, 321 * deg, 8 * cm, 
-                    {{{"G4_Cu", cu_thick}}, true}),
+                    {{{"G4_Cu", cu_thin}}, true}),
 
     new CeBr3_2x2("cebr_C", 90. * deg, 45 * deg, 7.5 * cm,
-                  {{{"G4_Cu", cu_thick}}, true}),
+                  {{{"G4_Cu", cu_thin}}, true}),
     new CeBr3_2x2("cebr_G", 90. * deg, 135 * deg, 7.5 * cm,
-                  {{{"G4_Cu", cu_thick}}, true}),
+                  {{{"G4_Cu", cu_thin}}, true}),
     new CeBr3_2x2("cebr_O", 90. * deg, 315 * deg, 7.5 * cm,
-                  {{{"G4_Cu", cu_thick}}, true}),
+                  {{{"G4_Cu", cu_thin}}, true}),
     new CeBr3_2x2("cebr_BD", 135. * deg, 38.5 * deg, 7.5 * cm,
-                  {{{"G4_Cu", cu_thick}}, true}),
+                  {{{"G4_Cu", cu_thin}}, true}),
 	
 
 
+    new HPGe_60_TUNL_21033("clover_G1", 90. * deg, 0. * deg, 15 * cm,
+                            {{{"G4_Cu", cu_thick}, {"G4_Pb", pb}}, true}),
+    new HPGe_60_TUNL_21033("clover_G3", 90. * deg, 90. * deg, 18 * cm,
+                            {{{"G4_Cu", cu_thick}, {"G4_Pb", pb}}, true}),
+    new HPGe_60_TUNL_21033("clover_GB2", 125.16 * deg, 45. * deg, 25 * cm,
+                            {{{"G4_Cu", cu_thick}, {"G4_Pb", pb}}, true}),  
+    new HPGe_60_TUNL_21033("clover_GB4", 135. * deg, 135. * deg, 21 * cm,
+                            {{{"G4_Cu", cu_thick}, {"G4_Pb", pb}}, true}),
 
-/*
-    Implement GammaVault detectors: DISTANCES WRONG. NEED TO DO PHOTOGRAMMETRY!!! JUST FOR TESTING NOW
-*/
-
-    new HPGe_Clover("clover_G1", HPGe_Clover_Collection::HPGe_Clover_Yale,
-                    90. * deg, 0. * deg, 13 * cm,
-                    {{{"G4_Cu", cu_thick}, {"G4_Pb", pb}}, true}, {}, 0.5 * pi),
-    new HPGe_Clover("clover_G3", HPGe_Clover_Collection::HPGe_Clover_Yale,
-                    90. * deg, 90. * deg, 13 * cm,
-                    {{{"G4_Cu", cu_thick}, {"G4_Pb", pb}}, true}, {}, 0.5 * pi),
-    new HPGe_Clover("clover_GB2", HPGe_Clover_Collection::HPGe_Clover_Yale,
-                    125.16 * deg, 45. * deg, 12 * cm,
-                    {{{"G4_Cu", cu_thick}, {"G4_Pb", pb}}, true}, {}, 0.5 * pi),
-    new HPGe_Clover("clover_GB4", HPGe_Clover_Collection::HPGe_Clover_Yale,
-                    135. * deg, 135. * deg, 10.5 * cm,
-                    {{{"G4_Cu", cu_thick}, {"G4_Pb", pb}}, true}, {}, 0.5 * pi),
-
-
-    new LaBr3Ce_3x3("GL5", 90 * deg, 180 * deg, 5 * cm, 
-		    {{{"G4_Cu", cu_thick}}, true}),
-    new LaBr3Ce_3x3("GL7", 90 * deg, 270 * deg, 7.5 * cm, 
+    new LaBr3Ce_3x3("GL5", 90 * deg, 180 * deg, 16 * cm, 
+        {{{"G4_Cu", cu_thick}}, true}),
+    new LaBr3Ce_3x3("GL7", 90 * deg, 270 * deg, 19 * cm, 
             {{{"G4_Cu", cu_thick}}, true}),
+    new LaBr3Ce_3x3("GBL6", 90 * deg, 180 * deg, 25 * cm, 
+        {{{"G4_Cu", cu_thick}}, true}),
+    new LaBr3Ce_3x3("GBL8", 90 * deg, 270 * deg, 25 * cm, 
+            {{{"G4_Cu", cu_thick}}, true}),
+    // Korrigiert: Ehemals doppeltes GB6 aufgeteilt in GLB6 und GLB8 (Winkel ggf. noch anpassen!)
+    // new Germanium1_TUD("GLB6", 135. * deg, 225. * deg, 8 * cm,
+    //               {{{"G4_Cu", cu_thick}}, true}),
+    // new Germanium1_TUD("GLB8", 135. * deg, 315. * deg, 8 * cm,
+    //               {{{"G4_Cu", cu_thick}}, true}),
 
-    new LaBr3Ce_3x3("GLB6", 135 * deg, 225 * deg, 8 * cm, 
-		    {{{"G4_Cu", cu_thick}}, true}),
-    new LaBr3Ce_3x3("GLB8", 135 * deg, 315 * deg, 8 * cm, 
-                    {{{"G4_Cu", cu_thick}}, true}),
-
-    new CeBr3_2x2("cebr_G2", 90. * deg, 45 * deg, 7.5 * cm,
+    new CeBr3_2x2("cebr_G2", 90. * deg, 45 * deg, 20 * cm,
                   {{{"G4_Cu", cu_thick}}, true}),
-    new CeBr3_2x2("cebr_G4", 90. * deg, 135 * deg, 7.5 * cm,
+    new CeBr3_2x2("cebr_G4", 90. * deg, 135 * deg, 24 * cm,
                   {{{"G4_Cu", cu_thick}}, true}),
-    new CeBr3_2x2("cebr_G8", 90. * deg, 315 * deg, 7.5 * cm,
+    new CeBr3_2x2("cebr_G8", 90. * deg, 315 * deg, 18 * cm,
                   {{{"G4_Cu", cu_thick}}, true}),
 
     new HPGe_Coaxial("zero_degree",
                      HPGe_Coaxial_Collection::HPGe_120_TUNL_40383,
                      HPGe_Coaxial_Dewar_Properties(), 0. * deg, 0. * deg,
                      ZeroDegreeMechanical::zero_degree_to_target),
-    new MOLLY(0. * deg, 0. * deg, 11. * m)};
+    new MOLLY(0. * deg, 0. * deg, 11 * m)};
 
 G4VPhysicalVolume *DetectorConstruction::Construct() {
 
   ConstructBoxWorld(2. * m, 2. * m, 15.0 * m);
 
-  CollimatorRoom(world_logical).Construct({});
-  BeamPipe(world_logical).Construct({});
+  CollimatorRoom(world_logical).Construct(G4ThreeVector(0. * mm, 0. * mm, 0. * m));
+  BeamPipe(world_logical).Construct(G4ThreeVector(0. * mm, 0. * mm, 0. * m));
   BeamPipe_GV(world_logical).Construct(G4ThreeVector(0. * mm, 0. * mm, 8. * m));
 
-  LeadShieldingUTR(world_logical).Construct({});
-  Mechanical(world_logical).Construct({});
+  LeadShieldingUTR(world_logical).Construct(G4ThreeVector(0. * mm, 0. * mm, 0. * m));
+  Mechanical(world_logical).Construct(G4ThreeVector(0. * mm, 0. * mm, 0. * m));
 //   ZeroDegreeMechanical(world_logical)
 //       .Construct(G4ThreeVector(zero_degree_x, zero_degree_y, 0.));
-  GammaVault(world_logical).Construct({});
+  GammaVault(world_logical).Construct(G4ThreeVector(0. * mm, 0. * mm, 0. * m));
 
   for (size_t n_detector = 0; n_detector < detectors.size() - 1; ++n_detector) {
     if (n_detector == detectors.size() - 2) {
-          detectors[n_detector]->Construct(world_logical, G4ThreeVector(0. * cm, 2.3 * cm, 0. * cm));
-      }
-    else if (n_detector == 4) {
-          detectors[n_detector]->Construct(world_logical, G4ThreeVector(0. * cm, 0. * cm, 5 * cm));
+          detectors[n_detector]->Construct(world_logical, G4ThreeVector(0. * cm, 2.3 * cm, 0. * m));
       }
       // Detektoren 12 bis 22 sind genau die unter deinem Kommentar!
-      else if (n_detector >= 12 && n_detector <= 22) {
+      else if (n_detector >= 12 && n_detector <= 20) {
           detectors[n_detector]->Construct(world_logical, G4ThreeVector(0 * cm, 0 * cm, 8 * m));
       }
       // Die ersten 12 Detektoren (0 bis 11) bleiben unverändert
       else {  
-          detectors[n_detector]->Construct(world_logical, {});
+          detectors[n_detector]->Construct(world_logical, G4ThreeVector(0. * mm, 0. * mm, 0. * m));
       } 
       // Registrierung der sensitiven Volumen für jeden Detektor
       RegisterSensitiveLogicalVolumes(detectors[n_detector]->get_sensitive_logical_volumes());

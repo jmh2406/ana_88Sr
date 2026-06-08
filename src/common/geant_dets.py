@@ -1,6 +1,3 @@
-# This is the array combining all of the detectors of interest from the GEANT4 simulations. 
-# Note that the corresponding leaf connections weren't made yet, so for a clover, the individual leafes don't match up yet. 
-# It hasn't been done yet because for the 2025 paper, only summed Clovers are of interest
 
 geant_dets = [
     '1_E1',
@@ -37,7 +34,7 @@ geant_dets = [
     'GLB8',
     'cebr_G2',
     'cebr_G4',
-    'cebr_G8'
+    'cebr_G8',
     '0deg',
     'molly'
 ]
