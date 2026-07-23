@@ -28,9 +28,9 @@
 #include "G4Tubs.hh"
 #include "G4VisAttributes.hh"
 
-#include "Target70Zn.hh"
+#include "TargetSrCO.hh"
 
-void Target70Zn::Construct(const G4ThreeVector global_coordinates) {
+void TargetSrCO::Construct(const G4ThreeVector global_coordinates) {
 
   auto darkgray = G4Colour(0.2, 0.2, 0.2);
   auto lightgray = G4Colour(0.6, 0.6, 0.6, 0.5);
@@ -39,44 +39,43 @@ void Target70Zn::Construct(const G4ThreeVector global_coordinates) {
   G4NistManager *nist = G4NistManager::Instance();
   auto *material_pe = nist->FindOrBuildMaterial("G4_POLYETHYLENE");
 
-  auto radius_70Zn = 0.5 * diameter_70Zn;
+  auto radius_SrCO = 0.5 * diameter_SrCO;
   auto thickness_pe = (0.5 * mass_pe / density_pe) / (side_pe * side_pe);
-  auto thickness_70Zn = thickness_tot - 2 * thickness_pe;
+  auto thickness_SrCO = thickness_tot - 2 * thickness_pe;
   auto mass_pe_disc =
-      pi * radius_70Zn * radius_70Zn * thickness_pe * density_pe;
-  auto volume_pe_shell = 2 * pi * radius_70Zn * thickness_pe * thickness_70Zn;
+      pi * radius_SrCO * radius_SrCO * thickness_pe * density_pe;
+  auto volume_pe_shell = 2 * pi * radius_SrCO * thickness_pe * thickness_SrCO;
   auto mass_pe_shell = volume_pe_shell * density_pe;
   auto mass_pe_squarehole = mass_pe - 2 * mass_pe_disc - mass_pe_shell;
-  auto radius_pe_hole = radius_70Zn + thickness_pe;
+  auto radius_pe_hole = radius_SrCO + thickness_pe;
   auto area_pe_squarehole =
       side_pe * side_pe - pi * radius_pe_hole * radius_pe_hole;
   auto thickness_pe_squarehole =
       mass_pe_squarehole / density_pe / area_pe_squarehole;
-  auto radius_pe_disc = radius_70Zn + thickness_pe;
+  auto radius_pe_disc = radius_SrCO + thickness_pe;
   auto area_pe_disc = pi * radius_pe_disc * radius_pe_disc;
   auto thickness_pe_disc = mass_pe_disc / density_pe / area_pe_disc;
 
-  G4Isotope *Zn70 = new G4Isotope("70Zn", 30, 70);
-  G4Isotope *Zn68 = new G4Isotope("68Zn", 30, 68);
-  G4Isotope *Zn67 = new G4Isotope("67Zn", 30, 67);
-  G4Isotope *Zn66 = new G4Isotope("66Zn", 30, 66);
-  G4Isotope *Zn64 = new G4Isotope("64Zn", 30, 64);
+  G4Isotope* Sr88 = new G4Isotope("Sr88", 38, 88);
+
+  G4Element* elPureSr = new G4Element("Pure Strontium 88", "Sr-88", 1);
+  elPureSr->AddIsotope(Sr88, 100.0 * perCent); 
 
 
-  G4Element *enriched_70Zn = new G4Element("enriched 70Zn", "70Zn_tuda", 5);
-  enriched_70Zn->AddIsotope(Zn70, 0.975);
-  enriched_70Zn->AddIsotope(Zn68, 0.022);
-  enriched_70Zn->AddIsotope(Zn67, 0.001);
-  enriched_70Zn->AddIsotope(Zn66, 0.001);
-  enriched_70Zn->AddIsotope(Zn64, 0.001);
+
+  G4Element* elC = nist->FindOrBuildElement("C"); 
+  G4Element* elO = nist->FindOrBuildElement("O"); 
+
+  auto density_SrCO = mass_SrCO / (radius_SrCO * radius_SrCO * pi * thickness_SrCO);
+  G4Material* Sr88_CO3 = new G4Material("Strontium88_Carbonate", density_SrCO, 3);
+
+  Sr88_CO3->AddElement(elPureSr, 1); 
+  Sr88_CO3->AddElement(elC,      1); 
+  Sr88_CO3->AddElement(elO,      3); 
 
 
-  auto density_70Zn = mass_70Zn / (radius_70Zn * radius_70Zn * pi);
-  auto *material_70Zn = new G4Material("mat_70Zn", density_70Zn, 1);
-  material_70Zn->AddElement(enriched_70Zn, 1);
-
-  auto *target_70Zn_solid = new G4Tubs("target_70Zn_solid", 0., radius_70Zn,
-                                       0.5 * thickness_70Zn, 0., 2. * pi);
+  auto *target_SrCO_solid = new G4Tubs("target_SrCO_solid", 0., radius_SrCO,
+                                       0.5 * thickness_SrCO, 0., 2. * pi);
 
   auto *target_pe_top_solid =
       new G4Tubs("target_pe_top_solid", 0., radius_pe_disc,
@@ -92,12 +91,12 @@ void Target70Zn::Construct(const G4ThreeVector global_coordinates) {
   auto *target_pe_squarehole_solid = new G4SubtractionSolid(
       "target_pe_squarehole", target_pe_square_solid, target_pe_hole_solid);
   auto *target_pe_shell_solid =
-      new G4Tubs("target_pe_shell", radius_70Zn, radius_pe_hole,
-                 0.5 * thickness_70Zn, 0., 2. * pi);
+      new G4Tubs("target_pe_shell", radius_SrCO, radius_pe_hole,
+                 0.5 * thickness_SrCO, 0., 2. * pi);
 
-  auto *target_70Zn_logical = new G4LogicalVolume(
-      target_70Zn_solid, material_70Zn, "target_70Zn_logical");
-  target_70Zn_logical->SetVisAttributes(darkgray);
+  auto *target_SrCO_logical = new G4LogicalVolume(
+      target_SrCO_solid, Sr88_CO3, "target_SrCO_logical");
+  target_SrCO_logical->SetVisAttributes(darkgray);
 
   auto *target_pe_top_logical = new G4LogicalVolume(
       target_pe_top_solid, material_pe, "target_pe_top_logical");
@@ -112,9 +111,9 @@ void Target70Zn::Construct(const G4ThreeVector global_coordinates) {
       target_pe_shell_solid, material_pe, "target_pe_shell_logical");
   target_pe_shell_logical->SetVisAttributes(lightgray);
 
-  auto *target_70Zn_physical =
-      new G4PVPlacement(0, global_coordinates, target_70Zn_logical,
-                        "target_70Zn", world_logical, false, 0, false);
+  auto *target_SrCO_physical =
+      new G4PVPlacement(0, global_coordinates, target_SrCO_logical,
+                        "target_SrCO", world_logical, false, 0, false);
   new G4PVPlacement(0, global_coordinates, target_pe_shell_logical,
                     "target_pe_shell", world_logical, false, 0, false);
   new G4PVPlacement(0, global_coordinates, target_pe_squarehole_logical,
@@ -122,14 +121,14 @@ void Target70Zn::Construct(const G4ThreeVector global_coordinates) {
   new G4PVPlacement(
       0,
       global_coordinates +
-          G4ThreeVector(0., 0., 0.5 * (thickness_70Zn + thickness_pe_disc)),
+          G4ThreeVector(0., 0., 0.5 * (thickness_SrCO + thickness_pe_disc)),
       target_pe_top_logical, "target_pe_top", world_logical, false, 0, false);
   new G4PVPlacement(
       0,
       global_coordinates +
-          G4ThreeVector(0., 0., -0.5 * (thickness_70Zn + thickness_pe_disc)),
+          G4ThreeVector(0., 0., -0.5 * (thickness_SrCO + thickness_pe_disc)),
       target_pe_bottom_logical, "target_pe_bottom", world_logical, false, 0,
       false);
 
-  source_volume = std::make_shared<SourceVolumeTubs>(target_70Zn_solid, target_70Zn_physical, 1.);
+  source_volume = std::make_shared<SourceVolumeTubs>(target_SrCO_solid, target_SrCO_physical, 1.);
 }

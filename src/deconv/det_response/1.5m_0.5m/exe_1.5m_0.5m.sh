@@ -36,7 +36,7 @@ cd $out_dir
 
 tot_counts=$2 
 
-energ_array=($(seq 2000 200 12000 | sed -E '/^(2800|3400|5600|6800)$/d'))
+energ_array=($(seq 2000 200 12000 | sed -E '/^(2800|3400|5600|6200|6600|6800)$/d'))
 
 for i in ${energ_array[@]}; do
 	echo "sim_${casc}_${simname}_${i}keV_hists.root: ${i} ${tot_counts}" >> "${out_dir_root_hists}/sim_${casc}_${simname}_hists.dat"; done

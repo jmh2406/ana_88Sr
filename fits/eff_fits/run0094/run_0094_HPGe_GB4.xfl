@@ -1,0 +1,150 @@
+<hdtv version="1.5">
+  <fit peakModel="theuerkauf" integrate="False" likelihood="normal" onlypositivepeaks="False" nParams="2" chi="0.0">
+    <spectrum name="run_0094_HPGe_GB4.txt" calibration="" />
+    <bgMarker>
+      <begin>
+        <cal>640.9318371521894</cal>
+        <uncal>640.9318371521894</uncal>
+      </begin>
+      <end>
+        <cal>649.3620697103288</cal>
+        <uncal>649.3620697103288</uncal>
+      </end>
+    </bgMarker>
+    <bgMarker>
+      <begin>
+        <cal>676.9783487800961</cal>
+        <uncal>676.9783487800961</uncal>
+      </begin>
+      <end>
+        <cal>703.7225348266076</cal>
+        <uncal>703.7225348266076</uncal>
+      </end>
+    </bgMarker>
+    <regionMarker>
+      <begin>
+        <cal>672.6178836638171</cal>
+        <uncal>672.6178836638171</uncal>
+      </begin>
+      <end>
+        <cal>648.4899766870731</cal>
+        <uncal>648.4899766870731</uncal>
+      </end>
+    </regionMarker>
+    <peakMarker>
+      <position>
+        <cal>662.9288071913265</cal>
+        <uncal>662.9288071913265</uncal>
+      </position>
+    </peakMarker>
+    <background nparams="2" chisquare="0.0" backgroundModel="polynomial">
+      <param npar="0">
+        <value>0.0</value>
+        <error>0.0</error>
+      </param>
+      <param npar="1">
+        <value>0.0</value>
+        <error>0.0</error>
+      </param>
+    </background>
+    <peak>
+      <uncal>
+        <pos status="free">
+          <value>662.9288071913265</value>
+          <error>0.0</error>
+        </pos>
+        <sh status="none" />
+        <sw status="hold" />
+        <tl status="none" />
+        <tr status="none" />
+        <vol status="free">
+          <value>nan</value>
+          <error>0.0</error>
+        </vol>
+        <width status="equal">
+          <value>nan</value>
+          <error>0.0</error>
+        </width>
+      </uncal>
+      <cal>
+        <pos status="free">
+          <value>662.9288071913265</value>
+          <error>0.0</error>
+        </pos>
+        <sh status="none" />
+        <sw status="hold" />
+        <tl status="none" />
+        <tr status="none" />
+        <vol status="free">
+          <value>nan</value>
+          <error>0.0</error>
+        </vol>
+        <width status="equal">
+          <value>nan</value>
+          <error>0.0</error>
+        </width>
+      </cal>
+      <extras />
+    </peak>
+    <integral integraltype="tot">
+      <uncal>
+        <pos>
+          <value>nan</value>
+          <error>nan</error>
+        </pos>
+        <width>
+          <value>nan</value>
+          <error>nan</error>
+        </width>
+        <vol>
+          <value>0.0</value>
+          <error>0.0</error>
+        </vol>
+        <skew>
+          <value>nan</value>
+          <error>nan</error>
+        </skew>
+      </uncal>
+    </integral>
+    <integral integraltype="bg">
+      <uncal>
+        <pos>
+          <value>nan</value>
+          <error>nan</error>
+        </pos>
+        <width>
+          <value>nan</value>
+          <error>nan</error>
+        </width>
+        <vol>
+          <value>0.0</value>
+          <error>1101306.166549785</error>
+        </vol>
+        <skew>
+          <value>nan</value>
+          <error>nan</error>
+        </skew>
+      </uncal>
+    </integral>
+    <integral integraltype="sub">
+      <uncal>
+        <pos>
+          <value>nan</value>
+          <error>nan</error>
+        </pos>
+        <width>
+          <value>nan</value>
+          <error>nan</error>
+        </width>
+        <vol>
+          <value>0.0</value>
+          <error>1101306.166549785</error>
+        </vol>
+        <skew>
+          <value>nan</value>
+          <error>nan</error>
+        </skew>
+      </uncal>
+    </integral>
+  </fit>
+</hdtv>

@@ -51,7 +51,7 @@ def sim_to_hist_en(cascade: str, simname: str, energy: int ) -> None:
 def sim_to_hist(cascade: str, simname: str) -> None:
     # for en in range(2000, 10200, 200):
     for en in range(2000, 12200, 200):
-        if en not in [1400, 2800, 3400, 5600, 6800]:
+        if en not in [1400, 2800, 3400, 5600, 6200, 6600, 6800]:
             sim_to_hist_en(cascade, simname, en)
 
 if __name__ == "__main__":

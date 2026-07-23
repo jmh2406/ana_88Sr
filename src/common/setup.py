@@ -58,7 +58,7 @@ if True:
             9: {
                 'Name' : 'ZeroDegree',
                 'Type' : 'HPGe',
-                'Cal' : [0, 1],#[- 7.959665e+02, 3.660702e+00], #1st entry is offset, second is slope
+                'Cal' : [1.170692e+03, 3.414224e+00],#[- 7.959665e+02, 3.660702e+00], #1st entry is offset, second is slope
                 'Angles': [0, 0], #first is azimuthal angle, second is polar angle in degree
                 'Clov_idx': 'No Clover leaf',
                 'idx' : 4,
@@ -528,3 +528,11 @@ def get_params_det(det):
                 
             except Exception as e: 
                 continue
+
+
+def get_type_by_name(name):
+    for adc, channels in detectors.items():
+        for ch, info in channels.items():
+            if info['Name'] == name:
+                return info['Type']
+    return None  

@@ -43,7 +43,7 @@
 #include "MOLLY.hh"
 #include "Mechanical.hh"
 #include "ZeroDegreeMechanical.hh"
-#include "Target70Zn.hh" 
+#include "TargetSrCO.hh" 
 
 #include "DetectorConstructionConfig.hh"
 
@@ -70,7 +70,7 @@ vector<Detector *> detectors = {
                     {{{"G4_Cu", cu_thin}, {"G4_Pb", pb}}, true}, {}, 0.5 * pi),
 
 
-    new LaBr3Ce_3x3("L5", 90 * deg, 180 * deg, 5 * cm, 
+    new LaBr3Ce_3x3("L5", 90 * deg, 180 * deg, 7.5 * cm, 
 		    {{{"G4_Cu", cu_thin}}, true}),
     new LaBr3Ce_3x3("L7", 90 * deg, 270 * deg, 7.5 * cm, 
             {{{"G4_Cu", cu_thin}}, true}),
@@ -145,6 +145,12 @@ G4VPhysicalVolume *DetectorConstruction::Construct() {
     if (n_detector == detectors.size() - 2) {
           detectors[n_detector]->Construct(world_logical, G4ThreeVector(0. * cm, 2.3 * cm, 0. * m));
       }
+      else if (n_detector == 4) {
+          detectors[n_detector]->Construct(world_logical, G4ThreeVector(0 * cm, 0 * cm, 2 * cm));
+      }
+      else if (n_detector == 5) {
+          detectors[n_detector]->Construct(world_logical, G4ThreeVector(0 * cm, 0 * cm, 2 * cm));
+      }
       // Detektoren 12 bis 22 sind genau die unter deinem Kommentar!
       else if (n_detector >= 12 && n_detector <= 20) {
           detectors[n_detector]->Construct(world_logical, G4ThreeVector(0 * cm, 0 * cm, 8 * m));
@@ -166,7 +172,7 @@ G4VPhysicalVolume *DetectorConstruction::Construct() {
       detectors[detectors.size() - 1]->get_sensitive_logical_volumes());
 
   if constexpr (detector_construction_config.use_target) {
-    auto target = Target70Zn(world_logical);
+    auto target = TargetSrCO(world_logical);
     target.Construct({});
     source_volumes.push_back(target.get_source_volume());
   }

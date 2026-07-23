@@ -24,17 +24,17 @@
 #include "SourceVolumeTubs.hh"
 
 /**
- * \brief 70Zn target, property of TUDa
+ * \brief SrCO target, property of TUDa
  */
-class Target70Zn {
+class TargetSrCO {
 public:
-  Target70Zn(G4LogicalVolume *world_log) : world_logical(world_log){};
+  TargetSrCO(G4LogicalVolume *world_log) : world_logical(world_log){};
   void Construct(const G4ThreeVector global_coordinates);
 
-  static constexpr double diameter_70Zn = 2. * cm;
+  static constexpr double diameter_SrCO = 2.5 * cm;
   static constexpr double side_pe = 2.8 * cm;
   static constexpr double thickness_tot = 0.111 * cm;
-  static constexpr double mass_70Zn = 1002.0 * mg;
+  static constexpr double mass_SrCO = 4250 * mg;
   static constexpr double mass_pe = 50.8 * mg;
   static constexpr double density_pe = 0.940 * mg / (mm * mm * mm);
 

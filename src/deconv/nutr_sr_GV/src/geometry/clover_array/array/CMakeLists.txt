@@ -32,9 +32,9 @@ target_include_directories(collimatorRoom PUBLIC ${Geant4_INCLUDE_DIRS})
 add_library(comptonMonitorTarget EXCLUDE_FROM_ALL ComptonMonitorTarget.cc)
 target_include_directories(comptonMonitorTarget PUBLIC ${Geant4_INCLUDE_DIRS})
 
-add_library(target70Zn EXCLUDE_FROM_ALL Target70Zn.cc)
-target_include_directories(target70Zn PUBLIC ${PROJECT_SOURCE_DIR}/include/geometry)
-target_link_libraries(target70Zn PUBLIC sourceVolume sourceVolumeTubs)
+add_library(targetSrCO EXCLUDE_FROM_ALL TargetSrCO.cc)
+target_include_directories(targetSrCO PUBLIC ${PROJECT_SOURCE_DIR}/include/geometry)
+target_link_libraries(targetSrCO PUBLIC sourceVolume sourceVolumeTubs)
 
 add_library(comptonMonitor_2021-02-16_to_2021-04-18 EXCLUDE_FROM_ALL ComptonMonitor_2021-02-16_to_2021-04-18.cc)
 target_link_libraries(comptonMonitor_2021-02-16_to_2021-04-18 comptonMonitorTarget)

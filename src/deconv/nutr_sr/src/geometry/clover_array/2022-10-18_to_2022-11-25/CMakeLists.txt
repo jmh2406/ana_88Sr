@@ -33,7 +33,7 @@ configure_file(
 
 add_library(detectorConstruction_2022-10-18_to_2022-11-25 DetectorConstruction.cc)
 target_include_directories(detectorConstruction_2022-10-18_to_2022-11-25 PUBLIC ${PROJECT_SOURCE_DIR}/include/detectors ${PROJECT_SOURCE_DIR}/include/geometry ${PROJECT_SOURCE_DIR}/include/geometry/clover_array/2022-10-18_to_2022-11-25 ${PROJECT_SOURCE_DIR}/include/geometry/clover_array/array ${PROJECT_SOURCE_DIR}/include/sensitive_detector/${SENSITIVE_DETECTOR_DIR} ${PROJECT_BINARY_DIR}/src/geometry/clover_array/2022-10-18_to_2022-11-25)
-target_link_libraries(detectorConstruction_2022-10-18_to_2022-11-25 beamPipe beamPipe_GV cebr3_2x2 collimatorRoom gamma_vault mechanical nDetectorConstruction hpgeCoaxial hpgeClover hpgeTUNL labr3ce_3x3 leadShieldingUTR_2022-01-21_to_2022-03-07 molly SensitiveDetector zero_degree_mechanical target70Zn)
+target_link_libraries(detectorConstruction_2022-10-18_to_2022-11-25 beamPipe beamPipe_GV cebr3_2x2 collimatorRoom gamma_vault mechanical nDetectorConstruction hpgeCoaxial hpgeClover hpgeTUNL labr3ce_3x3 leadShieldingUTR_2022-01-21_to_2022-03-07 molly SensitiveDetector zero_degree_mechanical targetSrCO)
 
 file(MAKE_DIRECTORY ${PROJECT_BINARY_DIR}/2022-10-18_to_2022-11-25)
 add_executable(gps_2022-10-18_to_2022-11-25 ${PROJECT_SOURCE_DIR}/src/fundamentals/nutr.cc)
