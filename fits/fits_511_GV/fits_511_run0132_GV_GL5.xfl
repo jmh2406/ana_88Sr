@@ -1,0 +1,150 @@
+<hdtv version="1.5">
+  <fit peakModel="theuerkauf" integrate="False" likelihood="normal" onlypositivepeaks="False" nParams="2" chi="13175.893141256958">
+    <spectrum name="run_0132_LaBr_GL5.txt" calibration="" />
+    <bgMarker>
+      <begin>
+        <cal>440.0435528120712</cal>
+        <uncal>440.0435528120712</uncal>
+      </begin>
+      <end>
+        <cal>458.04766803840863</cal>
+        <uncal>458.04766803840863</uncal>
+      </end>
+    </bgMarker>
+    <bgMarker>
+      <begin>
+        <cal>562.6430041152261</cal>
+        <uncal>562.6430041152261</uncal>
+      </begin>
+      <end>
+        <cal>595.2218792866938</cal>
+        <uncal>595.2218792866938</uncal>
+      </end>
+    </bgMarker>
+    <regionMarker>
+      <begin>
+        <cal>555.355624142661</cal>
+        <uncal>555.355624142661</uncal>
+      </begin>
+      <end>
+        <cal>461.4770233196158</cal>
+        <uncal>461.4770233196158</uncal>
+      </end>
+    </regionMarker>
+    <peakMarker>
+      <position>
+        <cal>506.7099195229073</cal>
+        <uncal>506.7099195229073</uncal>
+      </position>
+    </peakMarker>
+    <background nparams="2" chisquare="2255.890911454985" backgroundModel="polynomial">
+      <param npar="0">
+        <value>251876.4992818927</value>
+        <error>28.0476105602881</error>
+      </param>
+      <param npar="1">
+        <value>-380.12149254761556</value>
+        <error>0.05014555872687621</error>
+      </param>
+    </background>
+    <peak>
+      <uncal>
+        <pos status="free">
+          <value>506.7099195229073</value>
+          <error>0.0045651868944330855</error>
+        </pos>
+        <sh status="none" />
+        <sw status="hold" />
+        <tl status="none" />
+        <tr status="none" />
+        <vol status="free">
+          <value>10563658.157908753</value>
+          <error>3794.831926410994</error>
+        </vol>
+        <width status="equal">
+          <value>26.727414099848787</value>
+          <error>0.009410490878371773</error>
+        </width>
+      </uncal>
+      <cal>
+        <pos status="free">
+          <value>506.7099195229073</value>
+          <error>0.0045651868944330855</error>
+        </pos>
+        <sh status="none" />
+        <sw status="hold" />
+        <tl status="none" />
+        <tr status="none" />
+        <vol status="free">
+          <value>10563658.157908753</value>
+          <error>3794.831926410994</error>
+        </vol>
+        <width status="equal">
+          <value>26.72741409984883</value>
+          <error>0.009410490878371773</error>
+        </width>
+      </cal>
+      <extras />
+    </peak>
+    <integral integraltype="tot">
+      <uncal>
+        <pos>
+          <value>505.13129447323354</value>
+          <error>0.004570141447752158</error>
+        </pos>
+        <width>
+          <value>43.27305509010879</value>
+          <error>0.0080040833960344</error>
+        </width>
+        <vol>
+          <value>16168152.0</value>
+          <error>4020.9640635051687</error>
+        </vol>
+        <skew>
+          <value>-194.4228246384464</value>
+          <error>3.1163470204021544</error>
+        </skew>
+      </uncal>
+    </integral>
+    <integral integraltype="bg">
+      <uncal>
+        <pos>
+          <value>503.1364963475317</value>
+          <error>0.0018595558860780722</error>
+        </pos>
+        <width>
+          <value>63.5516298233902</value>
+          <error>0.0021276770227441444</error>
+        </width>
+        <vol>
+          <value>5583604.201431879</value>
+          <error>369.54122541131176</error>
+        </vol>
+        <skew>
+          <value>4159.718997456793</value>
+          <error>1.8841035826812416</error>
+        </skew>
+      </uncal>
+    </integral>
+    <integral integraltype="sub">
+      <uncal>
+        <pos>
+          <value>506.1835985874622</value>
+          <error>0.007058451057721228</error>
+        </pos>
+        <width>
+          <value>26.68382376501602</value>
+          <error>0.021843436274160515</error>
+        </width>
+        <vol>
+          <value>10584547.79856812</value>
+          <error>4037.909448870603</error>
+        </vol>
+        <skew>
+          <value>-594.3521770239162</value>
+          <error>6.884115938332892</error>
+        </skew>
+      </uncal>
+    </integral>
+  </fit>
+</hdtv>

@@ -19,7 +19,7 @@ runs = {
             'ebeam': 4.74,
             'start': datetime(2022, 10, 28, 14, 45, 24),
             'stop': datetime(2022, 10, 28, 15, 58, 50),
-            'beamuse': True,
+            'beamuse':False,
         },
         86: {
             'typ':'beam profile',
@@ -39,7 +39,7 @@ runs = {
             'ebeam': 4.74,
             'start': datetime(2022, 10, 28, 16, 42, 53),
             'stop': datetime(2022, 10, 28, 18, 8, 32),
-            'beamuse': False,
+            'beamuse': True,
         },
         88: {
             'typ':'beam',
@@ -49,7 +49,7 @@ runs = {
             'ebeam': 4.74,
             'start': datetime(2022, 10, 28, 18, 8, 40),
             'stop': datetime(2022, 10, 28, 19, 31, 47),
-            'beamuse': False,
+            'beamuse': True,
         },
         89: {
             'typ':'beam profile',
@@ -69,7 +69,7 @@ runs = {
             'ebeam': 6.35,
             'start': datetime(2022, 10, 28, 19, 55, 8),
             'stop': datetime(2022, 10, 28, 20, 7, 35),
-            'beamuse': False,
+            'beamuse': True,
         },
         91: {
             'typ':'beam',
@@ -79,7 +79,7 @@ runs = {
             'ebeam': 6.35,
             'start': datetime(2022, 10, 28, 20, 7, 44),
             'stop': datetime(2022, 10, 28, 21, 18, 22),
-            'beamuse': False,
+            'beamuse': True,
         },
         92: {
             'typ':'beam',
@@ -89,7 +89,7 @@ runs = {
             'ebeam': 6.35,
             'start': datetime(2022, 10, 28, 21, 19, 22),
             'stop': datetime(2022, 10, 28, 22, 20, 2),
-            'beamuse': False,
+            'beamuse': True,
         },
         93: {
             'typ':'beam',
@@ -99,7 +99,7 @@ runs = {
             'ebeam': 6.35,
             'start': datetime(2022, 10, 28, 22, 20, 37),
             'stop': datetime(2022, 10, 28, 23, 30, 5),
-            'beamuse': False,
+            'beamuse': True,
         },
         94: {
             'typ':'effcal',
@@ -169,7 +169,7 @@ runs = {
             'ebeam': 4.74,
             'start': datetime(2022, 10, 31, 21, 18, 17),
             'stop': datetime(2022, 10, 31, 21, 43, 53),
-            'beamuse': False,
+            'beamuse': True,
         },
         132: {
             'typ':'beam',
@@ -179,7 +179,7 @@ runs = {
             'ebeam': 4.74,
             'start': datetime(2022, 10, 31, 21, 44, 28),
             'stop': datetime(2022, 10, 31, 22, 30, 21),
-            'beamuse': False,
+            'beamuse': True,
         },
         133: {
             'typ':'beam profile',
@@ -239,7 +239,7 @@ runs = {
             'ebeam': 6.00,
             'start': datetime(2022, 11, 1, 12, 23, 2),
             'stop': datetime(2022, 11, 1, 15, 24, 3),
-            'beamuse': False,
+            'beamuse': True,
         },
         140: {
             'typ':'beam profile',
@@ -259,7 +259,7 @@ runs = {
             'ebeam': 6.19,
             'start': datetime(2022, 11, 1, 16, 20, 23),
             'stop': datetime(2022, 11, 1, 19, 22, 24),
-            'beamuse': False,
+            'beamuse': True,
         },
         142: {
             'typ':'beam profile',
@@ -279,7 +279,7 @@ runs = {
             'ebeam': 6.35,
             'start': datetime(2022, 11, 1, 19, 40, 59),
             'stop': datetime(2022, 11, 1, 23, 0, 1),
-            'beamuse': False,
+            'beamuse': True,
         },
         144: {
             'typ':'beam profile',
@@ -299,7 +299,7 @@ runs = {
             'ebeam': 6.55,
             'start': datetime(2022, 11, 1, 23, 41, 39),
             'stop': datetime(2022, 11, 2, 3, 30, 1),
-            'beamuse': False,
+            'beamuse': True,
         },
         146: {
             'typ':'beam profile',
@@ -319,7 +319,7 @@ runs = {
             'ebeam': 6.75,
             'start': datetime(2022, 11, 2, 3, 46, 57),
             'stop': datetime(2022, 11, 2, 7, 58, 50),
-            'beamuse': False,
+            'beamuse': True,
         },
         148: {
             'typ':'beam profile',
@@ -359,7 +359,7 @@ runs = {
             'ebeam': 7.15,
             'start': datetime(2022, 11, 2, 12, 20, 0),
             'stop': datetime(2022, 11, 2, 15, 15, 49),
-            'beamuse': False,
+            'beamuse':True,
         },
         152: {
             'typ':'beam profile',
@@ -409,7 +409,7 @@ runs = {
             'ebeam': 7.15,
             'start': datetime(2022, 11, 2, 17, 14, 29),
             'stop': datetime(2022, 11, 2, 20, 00, 4),
-            'beamuse': False,
+            'beamuse': True,
         },
         158: {
             'typ':'beam',
@@ -419,7 +419,7 @@ runs = {
             'ebeam': 7.15,
             'start': datetime(2022, 11, 2, 20, 00, 57),
             'stop': datetime(2022, 11, 2, 22, 30, 11),
-            'beamuse': False,
+            'beamuse': True,
         },
         168: {
             'typ':'bg',
@@ -509,7 +509,7 @@ runs = {
             'ebeam': 7.35,
             'start': datetime(2022, 11, 7, 13, 45, 2),
             'stop': datetime(2022, 11, 7, 15, 55, 25),
-            'beamuse': False,
+            'beamuse': True,
         },
         178: {
             'typ':'beam profile',
@@ -529,7 +529,7 @@ runs = {
             'ebeam': 7.58,
             'start': datetime(2022, 11, 7, 16, 42, 4),
             'stop': datetime(2022, 11, 7, 19, 42, 1),
-            'beamuse': False,
+            'beamuse': True,
         },
         180: {
             'typ':'beam profile',
@@ -549,7 +549,7 @@ runs = {
             'ebeam': 7.81,
             'start': datetime(2022, 11, 7, 19, 53, 9),
             'stop': datetime(2022, 11, 7, 22, 52, 17),
-            'beamuse': False,
+            'beamuse': True,
         },
         183: {
             'typ':'beam profile',
@@ -569,7 +569,7 @@ runs = {
             'ebeam': 8.04,
             'start': datetime(2022, 11, 7, 23, 32, 32),
             'stop': datetime(2022, 11, 8, 2, 3, 31),
-            'beamuse': False,
+            'beamuse': True,
         },
         185: {
             'typ':'beam profile',
@@ -589,7 +589,7 @@ runs = {
             'ebeam': 8.29,
             'start': datetime(2022, 11, 8, 2, 15, 53), 
             'stop': datetime(2022, 11, 8, 5, 5, 8),
-            'beamuse': False,
+            'beamuse': True,
         },
         187: {
             'typ':'beam profile',
@@ -609,7 +609,7 @@ runs = {
             'ebeam': 8.54,
             'start': datetime(2022, 11, 8, 5, 19, 50), 
             'stop': datetime(2022, 11, 8, 8, 4, 50),
-            'beamuse': False,
+            'beamuse': True,
         },
         189: {
             'typ':'beam profile',
@@ -629,7 +629,7 @@ runs = {
             'ebeam': 8.80,
             'start': datetime(2022, 11, 8, 9, 30, 44), 
             'stop': datetime(2022, 11, 8, 12, 2, 10),
-            'beamuse': False,
+            'beamuse': True,
         },
         192: {
             'typ':'beam profile',
@@ -649,7 +649,7 @@ runs = {
             'ebeam': 9.07,
             'start': datetime(2022, 11, 8, 12, 20, 7), 
             'stop': datetime(2022, 11, 8, 15, 0, 18),
-            'beamuse': False,
+            'beamuse': True,
         },
         195: {
             'typ':'beam profile',
@@ -669,7 +669,7 @@ runs = {
             'ebeam': 9.35,
             'start': datetime(2022, 11, 8, 16, 5, 24), 
             'stop': datetime(2022, 11, 8, 18, 41, 41),
-            'beamuse': False,
+            'beamuse': True,
         },
         197: {
             'typ':'beam profile',
@@ -689,7 +689,7 @@ runs = {
             'ebeam': 9.63,
             'start': datetime(2022, 11, 8, 19, 0, 13), 
             'stop': datetime(2022, 11, 8, 21, 46, 36),
-            'beamuse': False,
+            'beamuse': True,
         },
         199: {
             'typ':'beam profile',
@@ -709,7 +709,7 @@ runs = {
             'ebeam': 9.92,
             'start': datetime(2022, 11, 8, 22, 45, 31), 
             'stop': datetime(2022, 11, 9, 1, 25, 11),
-            'beamuse': False,
+            'beamuse': True,
         },
         201: {
             'typ':'beam profile',
@@ -729,7 +729,7 @@ runs = {
             'ebeam': 10.22,
             'start': datetime(2022, 11, 9, 1, 42, 20), 
             'stop': datetime(2022, 11, 9, 4, 16, 24),
-            'beamuse': False,
+            'beamuse': True,
         },
         205: {
             'typ':'beam profile',
@@ -749,7 +749,7 @@ runs = {
             'ebeam': 10.53,
             'start': datetime(2022, 11, 9, 5, 20, 0), 
             'stop': datetime(2022, 11, 9, 8, 0, 1),
-            'beamuse': False,
+            'beamuse': True,
         },
         207: {
             'typ':'beam profile',
@@ -769,10 +769,10 @@ runs = {
             'ebeam': 10.85,
             'start': datetime(2022, 11, 9, 8, 16, 47), 
             'stop': datetime(2022, 11, 9, 11, 0, 8),
-            'beamuse': False,
+            'beamuse': True,
         },
         209: {
-            'typ':'beam',
+            'typ':'beam profile',
             'target': '88Sr',
             'target_GV': '88Sr',
             'absorber': 5,
@@ -789,7 +789,7 @@ runs = {
             'ebeam': 11.2,
             'start': datetime(2022, 11, 9, 11, 44, 26), 
             'stop': datetime(2022, 11, 9, 15, 13, 40),
-            'beamuse': False,
+            'beamuse': True,
         },
         211: {
             'typ':'beam profile',
@@ -809,7 +809,7 @@ runs = {
             'ebeam': 8.54,
             'start': datetime(2022, 11, 9, 15, 57, 10), 
             'stop': datetime(2022, 11, 9, 18, 33, 16),
-            'beamuse': False,
+            'beamuse': True,
         },
         213: {
             'typ':'beam',
@@ -819,7 +819,7 @@ runs = {
             'ebeam': 8.54,
             'start': datetime(2022, 11, 9, 19, 26, 30), 
             'stop': datetime(2022, 11, 9, 22, 33, 2),
-            'beamuse': False,
+            'beamuse': True,
         },
         214: {
             'typ':'beam',
@@ -829,7 +829,7 @@ runs = {
             'ebeam': 8.54,
             'start': datetime(2022, 11, 9, 22, 35, 52), 
             'stop': datetime(2022, 11, 10, 2, 31, 39),
-            'beamuse': False,
+            'beamuse': True,
         },
         215: {
             'typ':'beam',
@@ -839,7 +839,7 @@ runs = {
             'ebeam': 8.54,
             'start': datetime(2022, 11, 10, 3, 13, 54), 
             'stop': datetime(2022, 11, 10, 6, 13, 23),
-            'beamuse': False,
+            'beamuse': True,
         },
         216: {
             'typ':'beam',
@@ -849,17 +849,7 @@ runs = {
             'ebeam': 8.54,
             'start': datetime(2022, 11, 10, 6, 56, 7), 
             'stop': datetime(2022, 11, 10, 9, 56, 2),
-            'beamuse': False,
-        },
-        216: {
-            'typ':'beam',
-            'target': '88Sr',
-            'target_GV': '88Sr',
-            'absorber': 0,
-            'ebeam': 8.54,
-            'start': datetime(2022, 11, 10, 9, 58, 56), 
-            'stop': datetime(2022, 11, 10, 10, 4, 7),
-            'beamuse': False,
+            'beamuse': True,
         },
         217: {
             'typ':'beam profile',
@@ -889,7 +879,7 @@ runs = {
             'ebeam': 9.63,
             'start': datetime(2022, 11, 10, 10, 28, 4), 
             'stop': datetime(2022, 11, 10, 13, 00, 1),
-            'beamuse': False,
+            'beamuse': True,
         },
         220: {
             'typ':'beam',
@@ -899,7 +889,7 @@ runs = {
             'ebeam': 9.63,
             'start': datetime(2022, 11, 10, 13, 27, 8), 
             'stop': datetime(2022, 11, 10, 16, 28, 0),
-            'beamuse': False,
+            'beamuse': True,
         },
         221: {
             'typ':'beam',
@@ -909,7 +899,7 @@ runs = {
             'ebeam': 9.63,
             'start': datetime(2022, 11, 10, 16, 30, 27), 
             'stop': datetime(2022, 11, 10, 19, 59, 27),
-            'beamuse': False,
+            'beamuse': True,
         },
         222: {
             'typ':'beam',
@@ -919,7 +909,7 @@ runs = {
             'ebeam': 9.63,
             'start': datetime(2022, 11, 10, 20, 41, 15), 
             'stop': datetime(2022, 11, 10, 23, 39, 27),
-            'beamuse': False,
+            'beamuse': True,
         },
         223: {
             'typ':'beam profile',
@@ -949,7 +939,7 @@ runs = {
             'ebeam': 10.53,
             'start': datetime(2022, 11, 11, 0, 42, 8), 
             'stop': datetime(2022, 11, 11, 3, 16, 44),
-            'beamuse': False,
+            'beamuse': True,
         },
         226: {
             'typ':'beam',
@@ -959,7 +949,7 @@ runs = {
             'ebeam': 10.53,
             'start': datetime(2022, 11, 11, 3, 56, 37), 
             'stop': datetime(2022, 11, 11, 7, 2, 23),
-            'beamuse': False,
+            'beamuse': True,
         },
         227: {
             'typ':'beam',
@@ -969,7 +959,7 @@ runs = {
             'ebeam': 10.53,
             'start': datetime(2022, 11, 11, 7, 5, 27), 
             'stop': datetime(2022, 11, 11, 11, 6, 48),
-            'beamuse': False,
+            'beamuse': True,
         },
         228: {
             'typ':'beam',
@@ -979,7 +969,7 @@ runs = {
             'ebeam': 10.53,
             'start': datetime(2022, 11, 11, 11, 51, 27), 
             'stop': datetime(2022, 11, 11, 14, 47, 27),
-            'beamuse': False,
+            'beamuse': True,
         },
         229: {
             'typ':'beam profile',
@@ -989,16 +979,6 @@ runs = {
             'ebeam': 10.53,
             'start': datetime(2022, 11, 11, 14, 50, 36), 
             'stop': datetime(2022, 11, 11, 14, 55, 26),
-            'beamuse': False,
-        },
-        225: {
-            'typ':'beam',
-            'target': '88Sr',
-            'target_GV': '88Sr',
-            'absorber': 1,
-            'ebeam': 10.53,
-            'start': datetime(2022, 11, 11, 3, 56, 37), 
-            'stop': datetime(2022, 11, 11, 7, 2, 23),
             'beamuse': False,
         },
         253: {
@@ -1027,7 +1007,7 @@ runs = {
             'target_GV': '60Co',
             'absorber': 0,
             'ebeam': None,
-            'start': datetime(2022, 11, 12, 15, 40, 0), 
+            'start': datetime(2022, 11, 11, 15, 40, 0), 
             'stop': datetime(2022, 11, 11, 16, 33, 17),
             'beamuse': False,
         },

@@ -71,9 +71,9 @@ vector<Detector *> detectors = {
 
 
     new LaBr3Ce_3x3("L5", 90 * deg, 180 * deg, 7.5 * cm, 
-		    {{{"G4_Cu", cu_thin}}, true}),
+		    {{{"G4_Cu", cu_thick}}, true}),
     new LaBr3Ce_3x3("L7", 90 * deg, 270 * deg, 7.5 * cm, 
-            {{{"G4_Cu", cu_thin}}, true}),
+            {{{"G4_Cu", cu_thick}}, true}),
 
     new LaBr3Ce_3x3("LBI", 135 * deg, 218 * deg, 8 * cm, 
 		    {{{"G4_Cu", cu_thin}}, true}),
