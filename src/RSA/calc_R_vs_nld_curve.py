@@ -124,7 +124,7 @@ class model_R_withNLD:
 
         self.pacs_runs = UArrayWrapper.weighted_mean(
             UArrayWrapper.merge_list(
-            [np.sum([x for key, x in self.cs_dict[self.beamenergy][run].items() if key!= 'b0']) for run in self.runnrs]
+            [np.sum([x for key, x in self.cs_dict[self.beamenergy][run].items() if key== 'cs_e1']) for run in self.runnrs]
             ))
         self.b0 = UArrayWrapper.weighted_mean(
             UArrayWrapper.merge_list(
@@ -171,7 +171,7 @@ class model_R_withNLD:
         level_energies = self.window_size[-1] + u_energies[:n_levels] * E_window
 
         
-        gamma_0_avg = calculate_avg_g0(level_energies / 1000.0, self.pacs_runs.n * 0.5, n_levels)
+        gamma_0_avg = calculate_avg_g0(level_energies / 1000.0, self.pacs_runs.n, n_levels)
         gamma_0 = u_widths[:n_levels] * gamma_0_avg
         E_linspace =  np.linspace(level_energies - 1e-1, level_energies + 1e-1, 1000)
 
@@ -181,8 +181,9 @@ class model_R_withNLD:
             sigma_r = np_voigt_cross_section(
                     E = E / 1e3, 
                     E_R = level_energies / 1e3,
-                    gamma_0 = gamma_0 * 1e6,
-                    gamma_tot= (self.b0.n ** -1) * gamma_0 * 1e6, 
+                    gamma_0 = (self.b0.n ** -1) * gamma_0 * 1e6,
+                    # gamma_tot= (self.b0.n ** -1) * gamma_0 * 1e6, 
+                    gamma_tot = (self.b0.n ** -1) * gamma_0 * 1e6,
                     amu = natural_elements[38].isotopes[88].amu
             )
             
@@ -218,9 +219,10 @@ class model_R_withNLD:
 
         r_grid = []
         for nld in nld_grid:
-            # print(f'Calculate NLD {nld}')
+            print(f'Calculate NLD {nld}')
             r = 0
             for sample in range(nr_samples):
+                # print('Nr_samples:', sample)
                 r += self.compute_R_model(nld, absorber)
 
             r_mean = r / nr_samples
@@ -234,19 +236,20 @@ class model_R_withNLD:
 with open(f'{ana_dir}/gen/SA/Results/RSA_exp_results.pkl', 'rb') as f:
         rsa_dict = pickle.load(f)
 
-for beam, beamdict in rsa_dict.items():        
-    a = model_R_withNLD(beam)
-    print(f'Calculate for energy {beam} MeV')
-    nr_sample = 1000
-    grid = (10, 510, 10)
+for beam, beamdict in rsa_dict.items():     
+    if True:   
+        a = model_R_withNLD(beam)
+        print(f'Calculate for energy {beam} MeV')
+        nr_sample = 1000
+        grid = (10, 1520, 20)
 
-    results = []
-    for abs in [0, 1, 3, 5]:
-        print(f'Calculate for absorber {abs}')
-        results.append(a.calc_nld_curve(grid, abs, nr_samples = nr_sample))
+        results = []
+        for abs in [0, 1, 3, 5]:
+            print(f'Calculate for absorber {abs}')
+            results.append(a.calc_nld_curve(grid, abs, nr_samples = nr_sample))
 
 
-    path = f'{ana_dir}/gen/SA/Results/RSA_curves_{nr_sample}_[{grid[0]},{grid[1]},{grid[2]}]_{beam}MeV.pkl'
-    print(f'Saving results in {path}')
-    with open(path, 'wb') as f:
-        pickle.dump(results, f)
+        path = f'{ana_dir}/gen/SA/Results/RSA_curves_{nr_sample}_[{grid[0]},{grid[1]},{grid[2]}]_{beam}MeV.pkl'
+        print(f'Saving results in {path}')
+        with open(path, 'wb') as f:
+            pickle.dump(results, f)
