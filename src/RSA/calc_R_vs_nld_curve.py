@@ -91,12 +91,14 @@ abs_areal_density_5box = calc_areal_density(radius_abs, mass_abs_5box, molar_mas
 # is calculated (based on the average photoabsorption cross section, that was determined in the UTR NRF experiment)
 # the output should give a function R_bar(NLD)
 class model_R_withNLD:
-    def __init__(self, beamenergy):
+    def __init__(self, beamenergy, cs : float = None):
         self.beamenergy = beamenergy
         self.runnrs = np.array([i for i in runs.keys() 
                                 if ((runs[i]['ebeam'] == beamenergy) 
-                                and (runs[i]['beamuse'] == True))])
+                                and (runs[i]['beamuse'] == True)
+                                and i not in [85])])
         self.absorbers = np.array([runs[i]['absorber'] for i in self.runnrs])
+        self.cs = cs
 
         # define the photon flux spectrum 
         self.flux_inst = phoflux(self.runnrs[0])
@@ -126,6 +128,7 @@ class model_R_withNLD:
             UArrayWrapper.merge_list(
             [np.sum([x for key, x in self.cs_dict[self.beamenergy][run].items() if key== 'cs_e1']) for run in self.runnrs]
             ))
+            
         self.b0 = UArrayWrapper.weighted_mean(
             UArrayWrapper.merge_list(
             [np.sum([x for key, x in self.cs_dict[self.beamenergy][run].items() if key== 'b0']) for run in self.runnrs]
@@ -170,8 +173,11 @@ class model_R_withNLD:
         n_levels = int(nld * E_window / 1000.0)
         level_energies = self.window_size[-1] + u_energies[:n_levels] * E_window
 
-        
-        gamma_0_avg = calculate_avg_g0(level_energies / 1000.0, self.pacs_runs.n, n_levels)
+        if self.cs == None: 
+            gamma_0_avg = calculate_avg_g0(level_energies / 1000.0, self.pacs_runs.n, n_levels)
+        else:
+            gamma_0_avg = calculate_avg_g0(level_energies / 1000.0, self.cs, n_levels)
+
         gamma_0 = u_widths[:n_levels] * gamma_0_avg
         E_linspace =  np.linspace(level_energies - 1e-1, level_energies + 1e-1, 1000)
 
@@ -181,9 +187,9 @@ class model_R_withNLD:
             sigma_r = np_voigt_cross_section(
                     E = E / 1e3, 
                     E_R = level_energies / 1e3,
-                    gamma_0 = (self.b0.n ** -1) * gamma_0 * 1e6,
+                    gamma_0 = gamma_0 * 1e6,
                     # gamma_tot= (self.b0.n ** -1) * gamma_0 * 1e6, 
-                    gamma_tot = (self.b0.n ** -1) * gamma_0 * 1e6,
+                    gamma_tot = gamma_0 * 1e6,
                     amu = natural_elements[38].isotopes[88].amu
             )
             
@@ -220,12 +226,12 @@ class model_R_withNLD:
         r_grid = []
         for nld in nld_grid:
             print(f'Calculate NLD {nld}')
-            r = 0
+            r = []
             for sample in range(nr_samples):
                 # print('Nr_samples:', sample)
-                r += self.compute_R_model(nld, absorber)
+                r.append(self.compute_R_model(nld, absorber))
 
-            r_mean = r / nr_samples
+            r_mean = r
             r_grid.append(r_mean)
 
         return r_grid
@@ -236,20 +242,24 @@ class model_R_withNLD:
 with open(f'{ana_dir}/gen/SA/Results/RSA_exp_results.pkl', 'rb') as f:
         rsa_dict = pickle.load(f)
 
+cs_list = [0.1, 0.5, 1, 2, 3, 5, 7, 9, 12, 15]
 for beam, beamdict in rsa_dict.items():     
-    if True:   
-        a = model_R_withNLD(beam)
-        print(f'Calculate for energy {beam} MeV')
-        nr_sample = 1000
-        grid = (10, 1520, 20)
+    for cross_secs in cs_list:
+        for grid in [(10, 520, 20), (450, 1450, 50)]:   
+            a = model_R_withNLD(beam, cs = cross_secs)
+            print(f'Calculate for energy {beam} MeV with {cross_secs} mb')
+            nr_sample = 100
+            # grid = (1400, 2050, 50)
+            # grid = (10, 520, 20)
+            # grid = (450, 1450, 50)
 
-        results = []
-        for abs in [0, 1, 3, 5]:
-            print(f'Calculate for absorber {abs}')
-            results.append(a.calc_nld_curve(grid, abs, nr_samples = nr_sample))
+            results = []
+            for abs in [0, 1, 3, 5]:
+                print(f'Calculate for absorber {abs}')
+                results.append(a.calc_nld_curve(grid, abs, nr_samples = nr_sample))
 
 
-        path = f'{ana_dir}/gen/SA/Results/RSA_curves_{nr_sample}_[{grid[0]},{grid[1]},{grid[2]}]_{beam}MeV.pkl'
-        print(f'Saving results in {path}')
-        with open(path, 'wb') as f:
-            pickle.dump(results, f)
+            path = f'{ana_dir}/gen/SA/Results/RSA_curves_{nr_sample}_[{grid[0]},{grid[1]},{grid[2]}]_{beam}MeV_{cross_secs}mb.pkl'
+            print(f'Saving results in {path}')
+            with open(path, 'wb') as f:
+                pickle.dump(results, f)

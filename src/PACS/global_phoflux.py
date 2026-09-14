@@ -17,11 +17,12 @@ effcal_3 = np.loadtxt(f'{eff_dir}/effcal_3.txt')
 fit_dir_511 = f'{ana_dir}/fits/fits_511' 
 fit_dir_phoflux = f'{ana_dir}/fits/fits_phoflux'
 colorlist = ['red', 'blue', 'green', 'purple', 'orange', 'magenta', 'indigo', 'lime' ]
-par_70Zn = [ 8.86130742e-02, -2.79481140e+00,  1.97318897e-04]
+par = [ -533.4380304374977, 337.9327532576181]
 
 
-def fivelevens_func(x, a, b, c):  # preliminarily model photon flux by using the 511 production rate of 70Zn target
-    return (np.log(a * x) + b) * c
+def fivelevens_func(x, a, b): 
+    # return (np.log(a * x) + b) * c
+    return a + np.sqrt(b * x)
 
 
 runlist = [131, 132, 138, 141, 143, 145, 177,
@@ -36,8 +37,7 @@ class phoflux:
         self.models = []
         self.sum_phoflux = []
 
-        self.glob_scal = UArrayWrapper(7.93780069e-09, 3.36556184e-10) # TODO change it to automatic determination of scaling factor 
-
+        self.glob_scal = UArrayWrapper(0.014581802278737283, 0.0003779728519665719) # UArrayWrapper(7.93780069e-09, 3.36556184e-10) # TODO change it to automatic determination of scaling factor 
 
 
         # self.linspa = np.arange(4000, 12000, 1)
@@ -64,7 +64,7 @@ class phoflux:
                                 Fit(f'{fit_dir_511}/fits_511_run{run:04d}_L7.xfl').vol) 
                         
 
-                pho_model_scaled = pho_model * counts_511.f / fivelevens_func(self.linspa, *par_70Zn) 
+                pho_model_scaled = pho_model * counts_511.f / fivelevens_func(self.linspa, *par) 
                 self.mask_tenpercent = np.where(pho_model >= np.max(pho_model) * 0.1)
                 self.models.append(pho_model)
                 self.sum_phoflux.append(UArrayWrapper(np.sum(
@@ -107,7 +107,7 @@ class phoflux:
                     pho_tot_list.append(
                         fit_inst_pho.vol.f[idx_state] / (effcal_3[state] * cs.f * 1.5))
                     pho_tot_model_list.append(
-                        self.models[idx][np.where(self.linspas[idx] == state)] * counts_511.n / fivelevens_func(self.linspas[idx][np.where(self.linspas[idx] == state)], *par_70Zn)
+                        self.models[idx][np.where(self.linspas[idx] == np.round(state, -1))] * counts_511.n / fivelevens_func(self.linspas[idx][np.where(self.linspas[idx] == np.round(state, -1))], *par)
                     )          
 
                         
@@ -115,7 +115,7 @@ class phoflux:
                     pho_list.append(
                         fit_inst_pho.vol.f[idx_state] / (effcal_3[state] * cs.f * 1.5))
                     pho_model_list.append(
-                        self.models[idx][np.where(self.linspas[idx] == state)] * counts_511.n / fivelevens_func(self.linspas[idx][np.where(self.linspas[idx] == state)], *par_70Zn)
+                        self.models[idx][np.where(self.linspas[idx] == np.round(state, -1))] * counts_511.n / fivelevens_func(self.linspas[idx][np.where(self.linspas[idx] == np.round(state, -1))], *par)
                     )
 
 
@@ -128,7 +128,7 @@ class phoflux:
                             ls = '')
                 
 
-            beamshape_scaled = UArrayWrapper(self.models[idx] * counts_511.f / fivelevens_func(a.linspas[idx], *par_70Zn) )  
+            beamshape_scaled = UArrayWrapper(self.models[idx] * counts_511.f / fivelevens_func(self.linspas[idx], *par) )  
         
             try:
                 plt.plot(self.linspas[idx], beamshape_scaled.n * self.glob_scal.n, color = colorlist[-idx%len(colorlist)])

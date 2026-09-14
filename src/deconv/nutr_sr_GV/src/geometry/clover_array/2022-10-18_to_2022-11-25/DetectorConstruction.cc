@@ -104,9 +104,9 @@ vector<Detector *> detectors = {
         {{{"G4_Cu", cu_thick}}, true}),
     new LaBr3Ce_3x3("GL7", 90 * deg, 270 * deg, 7.5 * cm, 
             {{{"G4_Cu", cu_thick}}, true}),
-    new LaBr3Ce_3x3("GBL6", 90 * deg, 180 * deg, 12.5 * cm, 
+    new LaBr3Ce_3x3("GBL6", 135 * deg, 180 * deg, 12.5 * cm, 
         {{{"G4_Cu", cu_thick}}, true}),
-    new LaBr3Ce_3x3("GBL8", 90 * deg, 270 * deg, 12.5 * cm, 
+    new LaBr3Ce_3x3("GBL8", 135 * deg, 270 * deg, 12.5 * cm, 
             {{{"G4_Cu", cu_thick}}, true}),
     // Korrigiert: Ehemals doppeltes GB6 aufgeteilt in GLB6 und GLB8 (Winkel ggf. noch anpassen!)
     // new Germanium1_TUD("GLB6", 135. * deg, 225. * deg, 8 * cm,
@@ -121,11 +121,12 @@ vector<Detector *> detectors = {
     new CeBr3_2x2("cebr_G8", 90. * deg, 315 * deg, 9 * cm,
                   {{{"G4_Cu", cu_thick}}, true}),
 
-    new HPGe_Coaxial("zero_degree",
-                     HPGe_Coaxial_Collection::HPGe_120_TUNL_40383,
-                     HPGe_Coaxial_Dewar_Properties(), 0. * deg, 0. * deg,
-                     ZeroDegreeMechanical::zero_degree_to_target),
-    new MOLLY(0. * deg, 0. * deg, 3. * m)};
+    // new HPGe_Coaxial("zero_degree",
+    //                  HPGe_Coaxial_Collection::HPGe_120_TUNL_40383,
+    //                  HPGe_Coaxial_Dewar_Properties(), 0. * deg, 0. * deg,
+    //                  ZeroDegreeMechanical::zero_degree_to_target),
+    // new MOLLY(0. * deg, 0. * deg, 3. * m)};
+};
 
 G4VPhysicalVolume *DetectorConstruction::Construct() {
 
@@ -147,12 +148,24 @@ G4VPhysicalVolume *DetectorConstruction::Construct() {
       }
       // Detektoren 12 bis 22 sind genau die unter deinem Kommentar!
       else if (n_detector == 12) {
-          detectors[n_detector]->Construct(world_logical, G4ThreeVector(0 * cm, 0 * cm, 0 * m));
+          detectors[n_detector]->Construct(world_logical, G4ThreeVector(0 * cm, 0 * cm, 2 * cm));
       }
       else if (n_detector == 13) {
           detectors[n_detector]->Construct(world_logical, G4ThreeVector(0 * cm, 0 * cm, 3 * cm));
       }
-      else if (n_detector >= 14 && n_detector <= 20) {
+      else if (n_detector == 14) {
+          detectors[n_detector]->Construct(world_logical, G4ThreeVector(0 * cm, 0 * cm, 0 * cm));
+      }
+      else if (n_detector == 15) {
+          detectors[n_detector]->Construct(world_logical, G4ThreeVector(0 * cm, 0 * cm, 0 * cm));
+      }
+      else if (n_detector == 16) {
+          detectors[n_detector]->Construct(world_logical, G4ThreeVector(0 * cm, 0 * cm, 2 * cm));
+      }
+      else if (n_detector == 17) {
+          detectors[n_detector]->Construct(world_logical, G4ThreeVector(0 * cm, 0 * cm, 0 * cm));
+      }
+      else if (n_detector >= 18 && n_detector <= 20) {
           detectors[n_detector]->Construct(world_logical, G4ThreeVector(0 * cm, 0 * cm, 0 * m));
       }
       // Die ersten 12 Detektoren (0 bis 11) bleiben unverändert

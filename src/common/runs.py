@@ -19,7 +19,7 @@ runs = {
             'ebeam': 4.74,
             'start': datetime(2022, 10, 28, 14, 45, 24),
             'stop': datetime(2022, 10, 28, 15, 58, 50),
-            'beamuse':False,
+            'beamuse':True,
         },
         86: {
             'typ':'beam profile',

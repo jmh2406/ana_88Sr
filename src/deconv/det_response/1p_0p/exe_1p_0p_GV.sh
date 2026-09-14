@@ -7,7 +7,7 @@ nutr_dir="${deconv_src_dir}/nutr_sr"
 deconv_gen_dir="${ana_dir}/gen/deconv"
 
 echo $ana_dir
-nutr_bld="${deconv_gen_dir}/build_nutr_sr_GV"
+nutr_bld="${deconv_gen_dir}/build_nutr_sr_GV_2cmL5"
 geom="2022-10-18_to_2022-11-25"
 casc="1p_0p"
 

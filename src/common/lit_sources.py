@@ -615,17 +615,17 @@ lit = {
 activities = {
     '56Co' : {
         'half-life' : UArrayWrapper(77.236, 0.026), # always in days 
-        'A0' : UArrayWrapper(0.9, 0.01), #always in uCi
+        'A0' : UArrayWrapper(0.9, 0.01) / 1.1,# UArrayWrapper(0.9, 0.01), #always in uCi
         'date' : datetime(2022, 10, 22, 0, 0, 0)
     },
     '152Eu' : {
         'half-life' : UArrayWrapper(13.517 * 365.25 , 0.009 * 365.25), 
-        'A0' :  UArrayWrapper(0.95, 0.01),
+        'A0' :  UArrayWrapper(0.95, 0.01) / 1.1, # factor for scaling to 137Cs UArrayWrapper(0.95, 0.01) ,
         'date' : datetime(2007, 3, 1, 0, 0, 0)
     },
     '60Co' : {
         'half-life' : UArrayWrapper(1925.28, 0.14), 
-        'A0' : UArrayWrapper(100, 0),
+        'A0' : UArrayWrapper(120, 0) / 1.1 , # UArrayWrapper(100, 0),
         'date' : datetime(1996,5, 1, 0, 0, 0)
     },
     '137Cs' : {

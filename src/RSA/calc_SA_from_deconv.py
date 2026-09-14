@@ -21,11 +21,10 @@ eff_cal_1_3 = [np.loadtxt(f'{eff_dir}/effcal_1.txt'),
 eff_cal_g1_g3 = [np.loadtxt(f'{eff_dir}/effcal_G1.txt'), 
                  np.loadtxt(f'{eff_dir}/effcal_G3.txt')]
 
-eff_cal_l5_l7 = [np.loadtxt(f'{eff_dir}/effcal_L5.txt') * 1.03, 
+eff_cal_l5_l7 = [np.loadtxt(f'{eff_dir}/effcal_L5.txt'), 
                  np.loadtxt(f'{eff_dir}/effcal_L7.txt')]
-eff_cal_gl5_gl7 = [np.loadtxt(f'{eff_dir}/effcal_GL5.txt') * 1.07, 
+eff_cal_gl5_gl7 = [np.loadtxt(f'{eff_dir}/effcal_GL5.txt'), 
                  np.loadtxt(f'{eff_dir}/effcal_GL7.txt')]
-
 
 fit_511_GV_dir = f'{ana_dir}/fits/fits_511_GV/'
 fit_511_dir = f'{ana_dir}/fits/fits_511/'
@@ -34,7 +33,7 @@ fit_511_dir = f'{ana_dir}/fits/fits_511/'
 rsa_dict = {}
 for run, rundict in runs.items():
     if rundict['typ'] == 'beam':
-        if rundict['beamuse'] and run not in [188, 206]:# and runs[run]['absorber'] == 0 and runs[run]['ebeam'] == 9.63:
+        if rundict['beamuse'] and run not in []:# and runs[run]['absorber'] == 0 and runs[run]['ebeam'] == 9.63:
             flux_inst = phoflux(run)
             print(run, rundict['ebeam'], 'absorbers', rundict['absorber'])
 

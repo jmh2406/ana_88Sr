@@ -7,7 +7,6 @@ import xml.etree.ElementTree as ET
 from functools import reduce
 import matplotlib.pyplot as plt
 
-
 def get_cal_params(path: str, detector: str) -> list: 
     with open(path, "r") as f:
         for line in f:
@@ -215,89 +214,69 @@ def parser_hdtv(file): #outputs sorted uarrays of channels, energy, volume and w
     return ChPos_s,EPos_s,Vol_s,Wid_s
 
 class UArrayWrapper:
+
     def __init__(self, nominal_values, std_devs=None):
-
         if std_devs is None:
-            self.n = unp.nominal_values(nominal_values)
-            self.s = unp.std_devs(nominal_values)
+            # Falls bereits ein UArrayWrapper, uarray oder ufloat übergeben wurde
+            if isinstance(nominal_values, UArrayWrapper):
+                self._f = nominal_values._f
+            else:
+                self._f = np.asarray(nominal_values)
         else:
-            self.n = np.array(nominal_values)
-            self.s = np.array(std_devs)
+            n = np.asarray(nominal_values)
+            s = np.asarray(std_devs)
+            if n.ndim == 0:
+                self._f = ufloat(float(n), float(s))
+            else:
+                self._f = unp.uarray(n, s)
 
+    # Die Properties n und s werden jetzt dynamisch aus _f abgeleitet
     @property
     def f(self):
-        return unp.uarray(self.n, self.s)
+        return self._f
 
+    @property
+    def n(self):
+        return unp.nominal_values(self._f)
 
+    @property
+    def s(self):
+        return unp.std_devs(self._f)
+
+    # Arithmetische Operationen (erhalten jetzt die Korrelationen!)
     def __truediv__(self, other):
-        if isinstance(other, UArrayWrapper):
-            return UArrayWrapper(self.f / other.f)
-        elif isinstance(other, (int, float)):  
-            return UArrayWrapper(self.f / other)
-        elif isinstance(other, np.ndarray):
-            return UArrayWrapper(self.f / other)
-        else:
-            raise TypeError(f"Unsupported type for division: {type(other)}")
+        other_f = other._f if isinstance(other, UArrayWrapper) else other
+        return UArrayWrapper(self._f / other_f)
+
     def __rtruediv__(self, other):
-        if isinstance(other, (int, float)):
-            return UArrayWrapper(other / self.f)
-        elif isinstance(other, np.ndarray):
-            return UArrayWrapper(other / self.f)
-        else:
-            raise TypeError(f"Unsupported type for reverse division: {type(other)}")
-
-
-    def __add__(self, other):
-        if isinstance(other, UArrayWrapper):
-            return UArrayWrapper(self.n + other.n, np.sqrt(self.s**2 + other.s**2))
-        elif isinstance(other, (int, float)):
-            return UArrayWrapper(self.n + other, self.s)
-        else:
-            return NotImplemented
-    def __radd__(self, other):
-        return self.__add__(other)       
-
+        return UArrayWrapper(other / self._f)
 
     def __mul__(self, other):
-        if isinstance(other, UArrayWrapper):
-            return UArrayWrapper(self.f * other.f)
-        if isinstance(other, (int, float)):
-            return UArrayWrapper(self.f * other)
-        if isinstance(other, np.ndarray):
-            return UArrayWrapper(self.f * other)
-        else:
-            raise TypeError(f"Unsupported type for multiplication: {type(other)}")
+        other_f = other._f if isinstance(other, UArrayWrapper) else other
+        return UArrayWrapper(self._f * other_f)
+
     def __rmul__(self, other):
         return self.__mul__(other)
-    
+
+    def __add__(self, other):
+        other_f = other._f if isinstance(other, UArrayWrapper) else other
+        return UArrayWrapper(self._f + other_f)
+
+    def __radd__(self, other):
+        return self.__add__(other)
 
     def __sub__(self, other):
-        if isinstance(other, UArrayWrapper):
-            return UArrayWrapper(self.n - other.n, np.sqrt(self.s**2 + other.s**2))
-        elif isinstance(other, (int, float, np.ndarray)):
-            return UArrayWrapper(self.n - other, self.s)
-        else:
-            raise TypeError(f"Unsupported type for subtraction: {type(other)}")
+        other_f = other._f if isinstance(other, UArrayWrapper) else other
+        return UArrayWrapper(self._f - other_f)
+
     def __rsub__(self, other):
-        return self.__sub__(other)
+        return UArrayWrapper(other - self._f)
 
-    def __lt__(self, other): 
-        return self.n < other
+    def __getitem__(self, index):
+        return UArrayWrapper(self._f[index])
 
-    def __le__(self, other): 
-        return self.n <= other
-
-    def __gt__(self, other): 
-        return self.n > other
-
-    def __ge__(self, other):  
-        return self.n >= other
-
-    def __eq__(self, other): 
-        return self.n == other
-
-    def __ne__(self, other):  
-        return self.n != other
+    def __len__(self):
+        return len(self._f)
 
 
 

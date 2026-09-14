@@ -12,7 +12,7 @@ public:
                      const FilterConfiguration _filter_configuration = {{}},
                      const vector<Filter> _wraps = {},
                      const double _intrinsic_rotation_angle = 0.,
-                     vector<double> _dead_layer = {1.0 * mm})
+                     vector<double> _dead_layer = {0.0 * mm})
       : Detector(_name, _theta, _phi, _dist_from_center, _filter_configuration,
                  _wraps, _intrinsic_rotation_angle, _dead_layer,
                  101.6 * mm){}; // Maximaler Außenradius (Dewar + Offset)
