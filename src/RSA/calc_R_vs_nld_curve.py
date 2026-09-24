@@ -242,10 +242,12 @@ class model_R_withNLD:
 with open(f'{ana_dir}/gen/SA/Results/RSA_exp_results.pkl', 'rb') as f:
         rsa_dict = pickle.load(f)
 
-cs_list = [0.1, 0.5, 1, 2, 3, 5, 7, 9, 12, 15]
+cs_list = [0.1, 0.5, 1, 2, 3, 5, 7, 9, 12, 15, 17.5, 20]
 for beam, beamdict in rsa_dict.items():     
+# for beam in [11.5, 11.7]: #rsa_dict.items():     
     for cross_secs in cs_list:
-        for grid in [(10, 520, 20), (450, 1450, 50)]:   
+        # for grid in [(10, 520, 20), (450, 1450, 50)]:   
+        for grid in [(1450, 1700, 50)]:   
             a = model_R_withNLD(beam, cs = cross_secs)
             print(f'Calculate for energy {beam} MeV with {cross_secs} mb')
             nr_sample = 100

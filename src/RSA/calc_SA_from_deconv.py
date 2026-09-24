@@ -60,14 +60,14 @@ for run, rundict in runs.items():
 
 
             inc_e1 = np.sum(UArrayWrapper(plot_inst.post_nrf[3][0]).f[tenpercent_beam] * 
-                np.diag(plot_inst.bind_inst.rema_dip[3][1][0].eval())[tenpercent_beam] * setup['eff_ratio'][3] / eff_cal_l5_l7[1][::10][eff_mask] )
+                np.diag(plot_inst.bind_inst.rema_dip[3][1][0].eval())[tenpercent_beam] * plot_inst.bind_inst.setup['eff_ratio'][3] / eff_cal_l5_l7[1][::10][eff_mask] )
             inc_m1 = np.sum(UArrayWrapper(plot_inst.post_nrf[2][0]).f[tenpercent_beam] * 
-                np.diag(plot_inst.bind_inst.rema_dip[2][0][0].eval())[tenpercent_beam] * setup['eff_ratio'][2]  / eff_cal_l5_l7[0][::10][eff_mask] )
+                np.diag(plot_inst.bind_inst.rema_dip[2][0][0].eval())[tenpercent_beam] * plot_inst.bind_inst.setup['eff_ratio'][2]  / eff_cal_l5_l7[0][::10][eff_mask] )
 
             inc_e1_GV = np.sum(UArrayWrapper(plot_inst_GV.post_nrf[3][0]).f[tenpercent_beam] * 
-                np.diag(plot_inst_GV.bind_inst.rema_dip[3][1][0].eval())[tenpercent_beam] * setup_GV['eff_ratio'][3] / eff_cal_gl5_gl7[1][::10][eff_mask] )
+                np.diag(plot_inst_GV.bind_inst.rema_dip[3][1][0].eval())[tenpercent_beam] * plot_inst_GV.bind_inst.setup['eff_ratio'][3] / eff_cal_gl5_gl7[1][::10][eff_mask] )
             inc_m1_GV = np.sum(UArrayWrapper(plot_inst_GV.post_nrf[2][0]).f[tenpercent_beam] * 
-                np.diag(plot_inst_GV.bind_inst.rema_dip[2][0][0].eval())[tenpercent_beam] * setup_GV['eff_ratio'][2]  / eff_cal_gl5_gl7[0][::10][eff_mask] )
+                np.diag(plot_inst_GV.bind_inst.rema_dip[2][0][0].eval())[tenpercent_beam] * plot_inst_GV.bind_inst.setup['eff_ratio'][2]  / eff_cal_gl5_gl7[0][::10][eff_mask] )
 
             ebeam = plot_inst.bind_inst.ebeam / 1000
             if ebeam not in rsa_dict:

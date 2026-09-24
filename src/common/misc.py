@@ -654,3 +654,52 @@ def axis_ticks( axis, size)->None:
         "font.size": size
     })
     
+import numpy as np
+from scipy.optimize import minimize_scalar, root_scalar
+
+def asymmetric_weighted_average(x, err_plus, err_minus):
+    """
+    Computes the uncertainty-weighted average for measurements with asymmetric errors
+    using the variable-variance log-likelihood method.
+    """
+    x = np.asarray(x, dtype=float)
+    ep = np.asarray(err_plus, dtype=float)
+    em = np.asarray(err_minus, dtype=float)
+
+    # Calculate parameterization terms
+    s0 = (2.0 * ep * em) / (ep + em)
+    s_prime = (ep - em) / (ep + em)
+
+    def sigma_i(mu):
+        return s0 + s_prime * (mu - x)
+
+    def nll(mu):
+        s = sigma_i(mu)
+        # Avoid division by zero or negative variances
+        if np.any(s <= 0):
+            return 1e10
+        return np.sum(((mu - x) / s)**2 + 2.0 * np.log(s / s0))
+
+    # 1. Find optimal mean mu_hat
+    # Initial estimate using standard symmetric weighting
+    w_init = 1.0 / ((ep + em) / 2.0)**2
+    mu_init = np.sum(x * w_init) / np.sum(w_init)
+    
+    res = minimize_scalar(nll, bracket=[mu_init - np.max(em), mu_init + np.max(ep)])
+    mu_hat = res.x
+    min_nll = res.fun
+
+    # 2. Extract asymmetric errors via NLL = min_nll + 1
+    def target_upper(mu):
+        return nll(mu) - (min_nll + 1.0)
+
+    def target_lower(mu):
+        return nll(mu) - (min_nll + 1.0)
+
+    # Search range based on symmetric estimate
+    sigma_approx = 1.0 / np.sqrt(np.sum(w_init))
+    
+    err_upper = root_scalar(target_upper, bracket=[mu_hat, mu_hat + 5 * sigma_approx]).root - mu_hat
+    err_lower = mu_hat - root_scalar(target_lower, bracket=[mu_hat - 5 * sigma_approx, mu_hat]).root
+
+    return mu_hat, err_upper, err_lower

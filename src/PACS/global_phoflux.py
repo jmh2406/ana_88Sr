@@ -46,13 +46,13 @@ class phoflux:
         else:
             fit_dict = {runnr : phoflux_fit_dict[runnr]}.items()
 
-
+        
         for run, runparams in fit_dict:
                 self.linspa = np.arange(deconv_params[run]['low'], deconv_params[run]['high'], 10)
 
                 self.linspas.append(self.linspa)
                 self.runs.append(run)
-                pho_model = sun_model(self.linspa, *runparams, n_samples=100000)
+                pho_model = sun_model(self.linspa, *runparams, n_samples=500000)
 
 
                 if run >= 93:
