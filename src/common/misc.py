@@ -6,6 +6,9 @@ import os
 import xml.etree.ElementTree as ET
 from functools import reduce
 import matplotlib.pyplot as plt
+from src.common.setup import get_params_det
+import uproot
+
 
 def get_cal_params(path: str, detector: str) -> list: 
     with open(path, "r") as f:
@@ -703,3 +706,55 @@ def asymmetric_weighted_average(x, err_plus, err_minus):
     err_lower = mu_hat - root_scalar(target_lower, bracket=[mu_hat - 5 * sigma_approx, mu_hat]).root
 
     return mu_hat, err_upper, err_lower
+
+from src.common.setup import get_params_det
+import uproot
+
+def get_lt(runnr: int, detector: int):
+    if int(detector[-1]) in [1, 3]:
+        det_list = [f'{detector}E' + f'{leaf}' for leaf in [1, 2, 3, 4] ]
+
+    else: 
+        det_list = [f'{detector}']
+
+    dt_arr, hit_arr = [], []
+
+    for det in det_list:   
+        ch_det = get_params_det(det)['ch']
+        adc_det = get_params_det(det)['adc']
+
+        for subrun in range(4, 6):
+            with uproot.open(f'/d/d04-1/ag_pi/HIGS_KRF_2022/ana/scalers/run_to_{runnr:04d}_{subrun:04d}_scalers.root') as f:
+                # print(f['h101;1'].keys())
+                raw = f['h101;1'][f'ADC{adc_det}SCLRAW{ch_det}'].array(library = 'np')
+                dt = f['h101;1'][f'ADC{adc_det}SCLDT{ch_det}'].array(library = 'np')
+                hit = f['h101;1'][f'ADC{adc_det}SCLHIT{ch_det}'].array(library = 'np')
+
+                raw_mean = np.mean(np.diff(raw[raw>0]))
+                dt_mean = np.max(dt)
+                hit_mean = np.mean(np.diff(hit[hit>0]))
+                #
+                # dt_arr.append(1 - dt_mean / raw_mean)
+                if raw_mean > 0:
+                    hit_arr.append(hit_mean / raw_mean)
+
+    return np.mean(hit_arr)
+
+
+
+def compute_hdi(linspa, pdf, cred_mass=0.68):
+    dx = linspa[1] - linspa[0]
+    pdf_norm = pdf / np.trapz(pdf, linspa)
+    
+    sorted_indices = np.argsort(pdf_norm)[::-1]
+    sorted_pdf = pdf_norm[sorted_indices]
+    
+    cumulative_mass = np.cumsum(sorted_pdf) * dx
+    
+    inside_mask = cumulative_mass <= cred_mass
+    
+    hdi_indices = sorted_indices[inside_mask]
+    hdi_min = np.min(linspa[hdi_indices])
+    hdi_max = np.max(linspa[hdi_indices])
+    
+    return hdi_min, hdi_max

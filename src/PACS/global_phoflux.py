@@ -1,7 +1,7 @@
 from src.common.config import ProjectPaths_88Sr as PP
 from src.common.xfl_parser import Fit
 from src.common.runs import runs 
-from src.common.misc import UArrayWrapper
+from src.common.misc import UArrayWrapper, get_lt
 from src.deconv.BinDInG.src.projects.Sulfur_test.deconv_params import deconv_params
 from src.PACS.phoflux_fit_dict import phoflux_fit_dict
 from src.PACS.sun_phoflux import sun_model
@@ -56,12 +56,12 @@ class phoflux:
 
 
                 if run >= 93:
-                    counts_511 = (Fit(f'{fit_dir_511}/fits_511_run{run:04d}.xfl').vol + 
-                                Fit(f'{fit_dir_511}/fits_511_run{run:04d}_L5.xfl').vol + 
-                                Fit(f'{fit_dir_511}/fits_511_run{run:04d}_L7.xfl').vol) 
+                    counts_511 = (Fit(f'{fit_dir_511}/fits_511_run{run:04d}.xfl').vol / (get_lt(run, '1') + get_lt(run, '3')) + 
+                                Fit(f'{fit_dir_511}/fits_511_run{run:04d}_L5.xfl').vol / get_lt(run, 'L5') + 
+                                Fit(f'{fit_dir_511}/fits_511_run{run:04d}_L7.xfl').vol / get_lt(run, 'L7')) 
                 else:
-                    counts_511 = (Fit(f'{fit_dir_511}/fits_511_run{run:04d}_L5.xfl').vol + 
-                                Fit(f'{fit_dir_511}/fits_511_run{run:04d}_L7.xfl').vol) 
+                    counts_511 = (Fit(f'{fit_dir_511}/fits_511_run{run:04d}_L5.xfl').vol  / get_lt(run, 'L5') + 
+                                Fit(f'{fit_dir_511}/fits_511_run{run:04d}_L7.xfl').vol / get_lt(run, 'L7')) 
                         
 
                 pho_model_scaled = pho_model * counts_511.f / fivelevens_func(self.linspa, *par) 
@@ -79,12 +79,12 @@ class phoflux:
         for idx in range(len(self.models)):
             # print(deconv_params[a.runs[idx]]['beam'])
             if self.runs[idx] >= 93:
-                counts_511 = (Fit(f'{fit_dir_511}/fits_511_run{self.runs[idx]:04d}.xfl').vol + 
-                            Fit(f'{fit_dir_511}/fits_511_run{self.runs[idx]:04d}_L5.xfl').vol + 
-                            Fit(f'{fit_dir_511}/fits_511_run{self.runs[idx]:04d}_L7.xfl').vol) 
+                counts_511 = (Fit(f'{fit_dir_511}/fits_511_run{self.runs[idx]:04d}.xfl').vol / (get_lt(self.runs[idx], '1') + get_lt(self.runs[idx], '3')) + 
+                            Fit(f'{fit_dir_511}/fits_511_run{self.runs[idx]:04d}_L5.xfl').vol / get_lt(self.runs[idx], 'L5') + 
+                            Fit(f'{fit_dir_511}/fits_511_run{self.runs[idx]:04d}_L7.xfl').vol / get_lt(self.runs[idx], 'L7')) 
             else:
-                counts_511 = (Fit(f'{fit_dir_511}/fits_511_run{self.runs[idx]:04d}_L5.xfl').vol + 
-                            Fit(f'{fit_dir_511}/fits_511_run{self.runs[idx]:04d}_L7.xfl').vol) 
+                counts_511 = (Fit(f'{fit_dir_511}/fits_511_run{self.runs[idx]:04d}_L5.xfl').vol / get_lt(self.runs[idx], 'L5') + 
+                            Fit(f'{fit_dir_511}/fits_511_run{self.runs[idx]:04d}_L7.xfl').vol / get_lt(self.runs[idx], 'L7')) 
                     
             if self.runs[idx] in runlist:
                 fit_inst_pho = Fit(f'{fit_dir_phoflux}/fits_run{self.runs[idx]:04d}_3.xfl')
@@ -105,7 +105,7 @@ class phoflux:
                         
                     state_tot_list.append(state)
                     pho_tot_list.append(
-                        fit_inst_pho.vol.f[idx_state] / (effcal_3[state] * cs.f * 1.5))
+                        fit_inst_pho.vol.f[idx_state] / (effcal_3[state] * cs.f * 1.5 * get_lt(self.runs[idx], '3')))
                     pho_tot_model_list.append(
                         self.models[idx][np.where(self.linspas[idx] == np.round(state, -1))] * counts_511.n / fivelevens_func(self.linspas[idx][np.where(self.linspas[idx] == np.round(state, -1))], *par)
                     )          
@@ -113,7 +113,7 @@ class phoflux:
                         
                     state_list.append(state)
                     pho_list.append(
-                        fit_inst_pho.vol.f[idx_state] / (effcal_3[state] * cs.f * 1.5))
+                        fit_inst_pho.vol.f[idx_state] / (effcal_3[state] * cs.f * 1.5 * get_lt(self.runs[idx], '3')))
                     pho_model_list.append(
                         self.models[idx][np.where(self.linspas[idx] == np.round(state, -1))] * counts_511.n / fivelevens_func(self.linspas[idx][np.where(self.linspas[idx] == np.round(state, -1))], *par)
                     )

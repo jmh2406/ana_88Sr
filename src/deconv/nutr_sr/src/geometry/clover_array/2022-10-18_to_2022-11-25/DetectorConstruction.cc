@@ -146,7 +146,7 @@ G4VPhysicalVolume *DetectorConstruction::Construct() {
           detectors[n_detector]->Construct(world_logical, G4ThreeVector(0. * cm, 2.3 * cm, 0. * m));
       }
       else if (n_detector == 4) {
-          detectors[n_detector]->Construct(world_logical, G4ThreeVector(0 * cm, 0 * cm, 4 * cm));
+          detectors[n_detector]->Construct(world_logical, G4ThreeVector(0 * cm, 0 * cm, 2 * cm));
       }
       else if (n_detector == 5) {
           detectors[n_detector]->Construct(world_logical, G4ThreeVector(0 * cm, 0 * cm, 2 * cm));

@@ -1,5 +1,6 @@
 #!/usr/bin/env python
 
+from src.RSA.g0g_interp import T_from_nld_ct_spin1, interp_b0_3d
 from src.PACS.global_phoflux import phoflux 
 from src.common.config import ProjectPaths_88Sr as PP
 from src.common.misc import UArrayWrapper
@@ -96,7 +97,7 @@ class model_R_withNLD:
         self.runnrs = np.array([i for i in runs.keys() 
                                 if ((runs[i]['ebeam'] == beamenergy) 
                                 and (runs[i]['beamuse'] == True)
-                                and i not in [85])])
+                                and i not in [85, 132])])
         self.absorbers = np.array([runs[i]['absorber'] for i in self.runnrs])
         self.cs = cs
 
@@ -115,7 +116,7 @@ class model_R_withNLD:
 
 
         # get photoabsorption cross section from NRF experiment in UTR
-        with open(f'{ana_dir}/gen/PACS/Results/el_and_inel_cs.pkl', 'rb') as f:
+        with open(f'{ana_dir}/gen/PACS/Results/el_and_inel_cs_new.pkl', 'rb') as f:
             self.cs_dict = pickle.load(f)
         # get experimentally determined self absorption
         with open(f'{ana_dir}/gen/SA/Results/RSA_exp_results_{beamenergy}MeV.pkl', 'rb') as f:
@@ -165,7 +166,8 @@ class model_R_withNLD:
         # np.random.seed(43)
         N_MAX = 2000
         u_energies = np.random.uniform(0, 1, size=N_MAX)
-        u_widths   = np.random.chisquare(df=1, size=N_MAX)
+        # u_widths   = np.random.chisquare(df=1, size=N_MAX)
+        u_widths   = np.random.chisquare(df=2, size=N_MAX)
 
 
         E_window = self.window_size[0] - self.window_size[-1]
@@ -173,13 +175,23 @@ class model_R_withNLD:
         n_levels = int(nld * E_window / 1000.0)
         level_energies = self.window_size[-1] + u_energies[:n_levels] * E_window
 
+        # if self.cs == None: 
+        #     gamma_0_avg = calculate_avg_g0(level_energies / 1000.0, self.pacs_runs.n, n_levels)
+        # else:
+        #     gamma_0_avg = calculate_avg_g0(level_energies / 1000.0, self.cs, n_levels)
+
         if self.cs == None: 
-            gamma_0_avg = calculate_avg_g0(level_energies / 1000.0, self.pacs_runs.n, n_levels)
+            gamma_0_avg = calculate_avg_g0(level_energies / 1000.0, self.pacs_runs.n, nld)
         else:
-            gamma_0_avg = calculate_avg_g0(level_energies / 1000.0, self.cs, n_levels)
+            gamma_0_avg = calculate_avg_g0(level_energies / 1000.0, self.cs, nld)
 
         gamma_0 = u_widths[:n_levels] * gamma_0_avg
         E_linspace =  np.linspace(level_energies - 1e-1, level_energies + 1e-1, 1000)
+
+        # introduce interpolation based on dicebox data for b0(g0) to get the total width 
+        T_ct = T_from_nld_ct_spin1(nld, self.beamenergy, 1.48) # get LD parameter in the CT model for given NLD and beam energy 
+        b0_interp = interp_b0_3d((self.beamenergy * 1000, T_ct, gamma_0 * 1e6)   )
+        gamma = (b0_interp ** -1) * gamma_0
 
 
 
@@ -188,8 +200,7 @@ class model_R_withNLD:
                     E = E / 1e3, 
                     E_R = level_energies / 1e3,
                     gamma_0 = gamma_0 * 1e6,
-                    # gamma_tot= (self.b0.n ** -1) * gamma_0 * 1e6, 
-                    gamma_tot = gamma_0 * 1e6,
+                    gamma_tot = gamma * 1e6,
                     amu = natural_elements[38].isotopes[88].amu
             )
             
@@ -208,12 +219,6 @@ class model_R_withNLD:
 
         reactions_utr = np.sum(reactions_utr_states) / sca_I_areal_density
         reactions_gv = np.sum(reactions_gv_states) / sca_II_areal_density
-
-
-        
-
-
-
         
         return 1.0 - (reactions_gv / reactions_utr)
 
@@ -239,18 +244,19 @@ class model_R_withNLD:
 
         # plt.plot(nld_grid, 1 - np.array(r_grid), color = 'black')
 
-with open(f'{ana_dir}/gen/SA/Results/RSA_exp_results.pkl', 'rb') as f:
+with open(f'{ana_dir}/gen/SA/Results/RSA_exp_results_new.pkl', 'rb') as f:
         rsa_dict = pickle.load(f)
 
 cs_list = [0.1, 0.5, 1, 2, 3, 5, 7, 9, 12, 15, 17.5, 20]
-for beam, beamdict in rsa_dict.items():     
-# for beam in [11.5, 11.7]: #rsa_dict.items():     
+# for beam, beamdict in rsa_dict.items():     
+for beam in [ 6.35,4.74]:     
+# for beam in [11.2, 10.53, 9.63, 8.54, 7.81, 7.15, 6.35,4.74]:     
     for cross_secs in cs_list:
-        # for grid in [(10, 520, 20), (450, 1450, 50)]:   
-        for grid in [(1450, 1700, 50)]:   
+        for grid in [(10, 520, 20), (450, 1450, 50), (1450, 1700, 50)]:   
+        # for grid in [(1450, 1700, 50)]:   
             a = model_R_withNLD(beam, cs = cross_secs)
             print(f'Calculate for energy {beam} MeV with {cross_secs} mb')
-            nr_sample = 100
+            nr_sample = 500
             # grid = (1400, 2050, 50)
             # grid = (10, 520, 20)
             # grid = (450, 1450, 50)
@@ -261,7 +267,7 @@ for beam, beamdict in rsa_dict.items():
                 results.append(a.calc_nld_curve(grid, abs, nr_samples = nr_sample))
 
 
-            path = f'{ana_dir}/gen/SA/Results/RSA_curves_{nr_sample}_[{grid[0]},{grid[1]},{grid[2]}]_{beam}MeV_{cross_secs}mb.pkl'
+            path = f'{ana_dir}/gen/SA/Results/RSA_curves_{nr_sample}_[{grid[0]},{grid[1]},{grid[2]}]_{beam}MeV_{cross_secs}mb_g0g_2nu.pkl'
             print(f'Saving results in {path}')
             with open(path, 'wb') as f:
                 pickle.dump(results, f)

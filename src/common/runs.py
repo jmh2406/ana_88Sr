@@ -332,14 +332,14 @@ runs = {
             'beamuse': False,
         },
         149: {
-            'typ':'beam profile',
+            'typ':'beam',
             'target': '88Sr',
             'target_GV': '88Sr',
             'absorber': 3,
             'ebeam': 6.95,
             'start': datetime(2022, 11, 2, 8, 59, 57),
             'stop': datetime(2022, 11, 2, 11, 59, 59),
-            'beamuse': False,
+            'beamuse': True,
         },
         150: {
             'typ':'beam profile',

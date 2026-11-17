@@ -504,30 +504,21 @@ def get_params_det(det):
         'cal': [],
         'name': []
     }
-    for adc in range(2):
+    for adc in range(3):
         for ch in range(16):
             try:
                 name = get_setup(adc, ch, 'Name')
-                if name  == 'L1':
 
+                if name == det:
                     det_dict['adc'] = adc
-                    det_dict['ch'].append(ch)
-                    det_dict['cal'].append(get_setup(adc, ch, 'Cal'))
-                    det_dict['name'].append(name)
-                elif name == 'L3':
-                    det_dict['adc'] = adc
-                    det_dict['ch'].append(ch)
-                    det_dict['cal'].append(get_setup(adc, ch, 'Cal'))
-                    det_dict['name'].append(name)
-
-                elif int(name[0]) == int(det):
-                    det_dict['adc'] = adc
-                    det_dict['ch'].append(ch)
-                    det_dict['cal'].append(get_setup(adc, ch, 'Cal'))
-                    det_dict['name'].append(name)
+                    det_dict['ch'] = ch
+                    det_dict['cal'] = get_setup(adc, ch, 'Cal')
+                    det_dict['name']= name
                 
             except Exception as e: 
                 continue
+
+    return det_dict
 
 
 def get_type_by_name(name):
