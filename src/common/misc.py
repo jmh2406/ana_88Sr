@@ -743,6 +743,12 @@ def get_lt(runnr: int, detector: int):
 
 
 def compute_hdi(linspa, pdf, cred_mass=0.68):
+
+    integral = np.trapz(pdf, linspa)
+    if integral <= 0 or not np.isfinite(integral):
+        peak_idx = np.argmax(pdf)
+        return linspa[peak_idx], linspa[peak_idx]
+
     dx = linspa[1] - linspa[0]
     pdf_norm = pdf / np.trapz(pdf, linspa)
     
